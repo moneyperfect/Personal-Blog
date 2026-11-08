@@ -50,7 +50,7 @@ export function Footer() {
 
                     <div className="flex flex-col items-center md:items-end gap-1">
                         <p className="text-sm font-medium text-surface-700">{t('contact')}</p>
-                        <p className="text-sm text-surface-600">{t('wechat')}: Mentor_X</p>
+                        <p className="text-sm text-surface-600">{t('wechat')}: Different709world</p>
                     </div>
                 </div>
             </div>

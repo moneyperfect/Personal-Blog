@@ -58,6 +58,14 @@ for (const locale of ['zh', 'ja']) {
             .replace('Nas 的个人网站', 'Nas のパーソナルサイト')
             .replace('红色织带上的九款三维挂件，可用鼠标或手指轻拨、拖动。', '赤いストラップに吊るされた九つの立体チャーム。マウスや指で動かせます。')
             .replace('红色织带与九款金色挂件组成的个人收藏', '赤いストラップと九つの金色チャームのパーソナルコレクション')
+            .replaceAll('加我微信', 'WeChat')
+            .replace('很高兴，你找到了这里', 'ここで出会えて、うれしいです')
+            .replace('我是 Nas，', 'Nas です。')
+            .replace('认识一下。', 'はじめまして。')
+            .replace('<p class="contact-intro">写东西，做东西，也练自己。</p>', '<p class="contact-intro">書くこと、つくること、自分を磨くこと。</p>')
+            .replace('class="contact-id-label">微信号', 'class="contact-id-label">WeChat ID')
+            .replace('复制微信号 Different709world', 'WeChat ID Different709world をコピー')
+            .replace('点击复制微信号，在微信中添加朋友。', 'ID をコピーして、WeChat で友だちに追加。')
             .replace('正在加载三维挂件。', '立体チャームを読み込んでいます。');
     }
     localized = localized.replace('</head>', [
