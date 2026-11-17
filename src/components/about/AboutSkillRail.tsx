@@ -1,7 +1,7 @@
 'use client';
 
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useInView, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { techStack } from './techStack';
 import type { AboutSkillContent } from './types';
@@ -13,6 +13,7 @@ interface AboutSkillRailProps {
 export default function AboutSkillRail({ content }: AboutSkillRailProps) {
     const reduceMotion = useReducedMotion();
     const cardRef = useRef<HTMLElement | null>(null);
+    const isVisible = useInView(cardRef, { amount: 0.1 });
     const [supportsHover, setSupportsHover] = useState(false);
     const [isSpotlit, setIsSpotlit] = useState(false);
     const flowNodes = new Set(['Claude', 'Next.js', 'Supabase', 'Vercel']);
@@ -77,7 +78,7 @@ export default function AboutSkillRail({ content }: AboutSkillRailProps) {
                 <p className="about-skill-summary">{content.summary}</p>
 
                 <div className="about-skill-grid-shell">
-                    <div className={`about-skill-grid-track ${reduceMotion ? 'about-skill-grid-track--static' : ''}`}>
+                    <div className={`about-skill-grid-track ${reduceMotion ? 'about-skill-grid-track--static' : ''}`} style={{ animationPlayState: isVisible ? 'running' : 'paused' }}>
                         {[0, 1].map((group) => (
                             <div key={group} className="about-skill-grid" aria-hidden={group === 1}>
                                 {techStack.map((item) => {

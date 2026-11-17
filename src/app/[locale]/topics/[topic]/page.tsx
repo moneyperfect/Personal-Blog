@@ -80,8 +80,7 @@ export default async function TopicDetailPage({ params }: Props) {
                         {isCategory ? decodedTopic : `#${decodedTopic}`}
                     </h1>
                     <p className="page-description">
-                        {topicPosts.length}{' '}
-                        {topicPosts.length === 1 ? 'article' : 'articles'}
+                        {locale === 'zh' ? `${topicPosts.length} 篇文章` : `${topicPosts.length} 件の記事`}
                     </p>
                 </header>
 
@@ -108,16 +107,16 @@ export default async function TopicDetailPage({ params }: Props) {
                                         </span>
                                     ))}
                                 </div>
-                                <h2 className="text-lg font-semibold text-surface-900 group-hover:text-accent mb-2">
+                                <h2 className="text-xl sm:text-2xl leading-relaxed font-semibold text-surface-900 group-hover:text-accent mb-3">
                                     {post.frontmatter.title}
                                 </h2>
-                                <p className="text-surface-600 line-clamp-2">
+                                <p className="text-surface-600 leading-7 line-clamp-3">
                                     {post.frontmatter.description}
                                 </p>
                                 <span className="text-sm text-surface-500 mt-2 block">
                                     {new Date(
                                         post.frontmatter.date
-                                    ).toLocaleDateString()}
+                                    ).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'ja-JP', { timeZone: 'UTC' })}
                                 </span>
                             </Link>
                         ))}

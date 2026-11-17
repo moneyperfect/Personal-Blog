@@ -1594,3 +1594,11 @@
     height: 52px;
   }
 }
+
+/* Keep the existing personal-content composition within the homepage palette. */
+.about-page-root { background: #f7f2e8; color: #33291f; padding-top: 56px; }
+.about-bento-container { max-width: 1200px; gap: 18px; }
+.about-bento-card { background: #fffcf5; border-color: #d9cdbb; border-radius: 12px; box-shadow: none; }
+.about-page-title, .about-section-title { color: #261e17; font-family: var(--font-playfair); font-weight: 600; }
+.about-eyebrow { color: #82715d; }
+@media (max-width: 640px) { .about-page-root { padding-top: 36px; } }

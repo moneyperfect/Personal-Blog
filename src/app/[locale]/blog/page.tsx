@@ -1,5 +1,5 @@
 import { setRequestLocale } from 'next-intl/server';
-import { getAllPosts, getAllPostTags, getAllCategories } from '@/lib/blog';
+import { getAllPosts } from '@/lib/blog';
 import { Locale } from '@/i18n/routing';
 import { localeAlternates } from '@/lib/seo';
 import { BlogClient } from './BlogClient';
@@ -30,15 +30,15 @@ export default async function BlogPage({ params, searchParams }: Props) {
     setRequestLocale(locale);
 
     const posts = await getAllPosts(locale as Locale);
-    const allTags = await getAllPostTags(locale as Locale);
-    const allCategories = await getAllCategories(locale as Locale);
+    const allTags = [...new Set(posts.flatMap(post => post.frontmatter.tags))].sort();
+    const allCategories = [...new Set(posts.map(post => post.frontmatter.category).filter((category): category is string => !!category))].sort();
     const initialTag = tag && allTags.includes(tag) ? tag : undefined;
     const initialCategory =
         category && allCategories.includes(category) ? category : undefined;
 
     return (
         <BlogClient
-            posts={posts}
+            posts={posts.map(({ slug, frontmatter }) => ({ slug, frontmatter }))}
             allTags={allTags}
             allCategories={allCategories}
             initialTag={initialTag}

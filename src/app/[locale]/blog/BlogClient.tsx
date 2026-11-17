@@ -8,7 +8,7 @@ import { BlogItem } from '@/lib/blog';
 import { useLocale } from 'next-intl';
 
 interface BlogClientProps {
-    posts: BlogItem[];
+    posts: Pick<BlogItem, 'slug' | 'frontmatter'>[];
     allTags: string[];
     allCategories: string[];
     initialTag?: string;
@@ -53,7 +53,7 @@ export function BlogClient({
     }, [posts, selectedCategory, selectedTags]);
 
     return (
-        <div className="page-shell">
+        <div className="page-shell blog-archive">
             <div className="page-container page-width">
                 <header className="page-header">
                     <h1 className="page-title">{t('title')}</h1>
@@ -63,9 +63,10 @@ export function BlogClient({
                 <section className="section">
                     {/* Category filter */}
                     {allCategories.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mb-4">
+                        <div className="flex flex-wrap gap-2 mb-5" aria-label={locale === 'zh' ? '文章分类' : '記事のカテゴリー'}>
                             <button
                                 type="button"
+                                aria-pressed={!selectedCategory}
                                 onClick={() => setSelectedCategory(undefined)}
                                 className={`chip text-[11px] ${
                                     !selectedCategory ? 'chip-active' : 'chip-muted'
@@ -76,6 +77,7 @@ export function BlogClient({
                             {allCategories.map((cat) => (
                                 <button
                                     key={cat}
+                                    aria-pressed={selectedCategory === cat}
                                     type="button"
                                     onClick={() =>
                                         setSelectedCategory(
@@ -103,12 +105,22 @@ export function BlogClient({
                         />
                     </div>
 
-                    <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-4 border-b border-surface-200 pb-4 mb-2">
+                        <p className="text-sm text-surface-500" role="status" aria-live="polite">
+                            {locale === 'zh' ? `${filteredPosts.length} 篇文章` : `${filteredPosts.length} 件の記事`}
+                        </p>
+                        {(selectedCategory || selectedTags.length > 0) && (
+                            <button type="button" className="link text-sm min-h-11" onClick={() => { setSelectedCategory(undefined); setSelectedTags([]); }}>
+                                {locale === 'zh' ? '清除筛选' : '絞り込みを解除'}
+                            </button>
+                        )}
+                    </div>
+                    <div className="space-y-2">
                         {filteredPosts.map((post) => (
                             <Link
                                 key={post.slug}
                                 href={`/${locale}/blog/${post.slug}`}
-                                className="group block list-card"
+                                className="group block list-card py-7 sm:py-9"
                             >
                                 <div className="flex flex-wrap gap-2 mb-2">
                                     {post.frontmatter.category && (
@@ -125,10 +137,10 @@ export function BlogClient({
                                         </span>
                                     ))}
                                 </div>
-                                <h2 className="text-lg font-semibold text-surface-900 group-hover:text-accent mb-2">
+                                <h2 className="text-xl sm:text-2xl leading-relaxed font-semibold text-surface-900 group-hover:text-accent mb-3">
                                     {post.frontmatter.title}
                                 </h2>
-                                <p className="text-surface-600 line-clamp-2">
+                                <p className="text-surface-600 leading-7 line-clamp-3 max-w-3xl">
                                     {post.frontmatter.description}
                                 </p>
                                 <span className="text-sm text-surface-500 mt-2 block">

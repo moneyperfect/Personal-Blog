@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { cache } from 'react';
 import type { Locale } from '@/i18n/routing';
 import { supabaseAdmin } from '@/lib/supabase';
 
@@ -119,7 +120,7 @@ async function getSupabasePostBySlug(slug: string): Promise<BlogItem | null> {
 
 // ─── Merged public API ────────────────────────────────────────────────
 
-export async function getAllPosts(locale: Locale): Promise<BlogItem[]> {
+export const getAllPosts = cache(async (locale: Locale): Promise<BlogItem[]> => {
     const [localPosts, supabasePosts] = await Promise.all([
         Promise.resolve(getAllLocalPosts()),
         getAllSupabasePosts(),
@@ -157,9 +158,9 @@ export async function getAllPosts(locale: Locale): Promise<BlogItem[]> {
     });
 
     return filtered;
-}
+});
 
-export async function getPostBySlug(slug: string, locale: Locale): Promise<BlogItem | null> {
+export const getPostBySlug = cache(async (slug: string, locale: Locale): Promise<BlogItem | null> => {
     // Supabase first
     const supabasePost = await getSupabasePostBySlug(slug);
     if (supabasePost) {
@@ -196,7 +197,7 @@ export async function getPostBySlug(slug: string, locale: Locale): Promise<BlogI
     } catch {
         return null;
     }
-}
+});
 
 export async function getAllPostSlugs(locale: Locale): Promise<string[]> {
     const posts = await getAllPosts(locale);

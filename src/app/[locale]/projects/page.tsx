@@ -39,9 +39,11 @@ export default async function ProjectsPage({ params }: Props) {
                 </header>
 
                 <section className="section pb-12 sm:pb-16">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        {projects.map((project) => (
-                            <Link
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-9">
+                        {projects.map((project, index) => {
+                            const ProjectLink = project.detailPage ? 'a' : Link;
+                            return (
+                            <ProjectLink
                                 key={project.slug}
                                 href={project.detailPage || `/${locale}/projects/${project.slug}`}
                                 className="card card-hover block overflow-hidden h-full"
@@ -52,15 +54,17 @@ export default async function ProjectsPage({ params }: Props) {
                                         <img
                                             src={project.image}
                                             alt={project.name}
+                                            loading={index === 0 ? 'eager' : 'lazy'}
+                                            decoding="async"
                                             className="h-full w-full object-cover"
                                         />
                                     </div>
                                 )}
-                                <div className="p-5">
-                                    <h2 className="font-semibold text-surface-900 mb-2">
+                                <div className="p-6 sm:p-8">
+                                    <h2 className="text-xl sm:text-2xl font-semibold text-surface-900 mb-3">
                                         {project.name}
                                     </h2>
-                                    <p className="text-sm text-surface-600 line-clamp-2 mb-3">
+                                    <p className="text-base leading-7 text-surface-600 line-clamp-3 mb-5">
                                         {project.description}
                                     </p>
                                     <div className="flex flex-wrap gap-1.5">
@@ -71,8 +75,9 @@ export default async function ProjectsPage({ params }: Props) {
                                         ))}
                                     </div>
                                 </div>
-                            </Link>
-                        ))}
+                            </ProjectLink>
+                            );
+                        })}
                     </div>
                 </section>
             </div>

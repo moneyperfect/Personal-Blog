@@ -95,7 +95,7 @@ export default async function BlogDetailPage({ params }: Props) {
     ]);
 
     return (
-        <div className="page-shell">
+        <div className="page-shell article-reading">
             <div className="page-container page-width-content">
                 <script
                     type="application/ld+json"
@@ -106,8 +106,8 @@ export default async function BlogDetailPage({ params }: Props) {
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
                 />
 
-                <nav className="pt-8">
-                    <Link href={`/${locale}/blog`} className="link text-sm font-medium">
+                <nav className="pt-8" aria-label={locale === 'zh' ? '返回列表' : '一覧に戻る'}>
+                    <Link href={`/${locale}/blog`} className="link inline-flex items-center min-h-11 text-sm font-medium">
                         {common('backTo')} {t('title')}
                     </Link>
                 </nav>
@@ -131,11 +131,11 @@ export default async function BlogDetailPage({ params }: Props) {
                     </div>
                     <h1 className="page-title">{post.frontmatter.title}</h1>
                     <p className="text-sm text-surface-500 mt-2">
-                        {new Date(post.frontmatter.date).toLocaleDateString()}
+                        {new Date(post.frontmatter.date).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'ja-JP', { timeZone: 'UTC' })}
                     </p>
                 </header>
 
-                <MarkdownRenderer content={post.content} />
+                <article className="pb-10 sm:pb-16"><MarkdownRenderer content={post.content} /></article>
 
                 {/* Related posts */}
                 {relatedPosts.length > 0 && (
@@ -172,7 +172,7 @@ export default async function BlogDetailPage({ params }: Props) {
                                     <span className="text-sm text-surface-500 mt-2 block">
                                         {new Date(
                                             related.frontmatter.date
-                                        ).toLocaleDateString()}
+                                        ).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'ja-JP', { timeZone: 'UTC' })}
                                     </span>
                                 </Link>
                             ))}

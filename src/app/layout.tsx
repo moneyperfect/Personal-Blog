@@ -12,13 +12,13 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "NAS Digital Products",
-    template: "%s | NAS Digital Products",
+    default: "nasbuild.dev",
+    template: "%s | nasbuild.dev",
   },
-  description: "High-quality digital products and resources to help you launch faster",
+  description: "Nas 的个人网站，记录思考、作品与生活。",
   keywords: ["digital products", "templates", "resources", "SaaS", "playbooks"],
-  authors: [{ name: "NAS Digital Products" }],
-  creator: "NAS Digital Products",
+  authors: [{ name: "nasbuild.dev" }],
+  creator: "nasbuild.dev",
   manifest: "/manifest.webmanifest",
   alternates: {
     canonical: siteUrl,
@@ -33,20 +33,20 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "NAS Digital Products",
+    title: "nasbuild.dev",
   },
   openGraph: {
     type: "website",
     url: siteUrl,
     locale: "zh_CN",
     alternateLocale: "ja_JP",
-    siteName: "NAS Digital Products",
+    siteName: "nasbuild.dev",
     images: [
       {
         url: seoImageUrl('/icons/icon-512.png'),
         width: 512,
         height: 512,
-        alt: "NAS Digital Products",
+        alt: "nasbuild.dev",
       },
     ],
   },
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#C46849",
+  themeColor: "#f7f2e8",
 };
 
 // AdSense configuration
@@ -74,13 +74,16 @@ const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 const enableAdsense = process.env.NEXT_PUBLIC_ENABLE_ADSENSE === 'true';
 const isProduction = process.env.NODE_ENV === 'production';
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale?: string }>;
 }>) {
+  const { locale } = await params;
   return (
-    <html>
+    <html lang={locale === 'ja' ? 'ja' : 'zh-CN'}>
       <body className="antialiased">
         <GoogleAnalytics />
         <PageViewTracker />

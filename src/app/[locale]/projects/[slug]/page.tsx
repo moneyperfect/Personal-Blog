@@ -94,7 +94,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     ]);
 
     return (
-        <div className="page-shell">
+        <div className="page-shell article-reading">
             <div className="page-container page-width-content">
                 <script
                     type="application/ld+json"
@@ -105,8 +105,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
                 />
 
-                <nav className="pt-8">
-                    <Link href={`/${locale}/projects`} className="link text-sm font-medium">
+                <nav className="pt-8" aria-label={locale === 'zh' ? '返回列表' : '一覧に戻る'}>
+                    <Link href={`/${locale}/projects`} className="link inline-flex items-center min-h-11 text-sm font-medium">
                         {common('backTo')} {t('title')}
                     </Link>
                 </nav>
@@ -117,6 +117,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                         <img
                             src={project.image}
                             alt={project.name}
+                            decoding="async"
                             className="w-full h-auto object-cover"
                         />
                     </div>
@@ -156,7 +157,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                     </div>
                 </header>
 
-                <MarkdownRenderer content={project.content} />
+                <article className="pb-12 sm:pb-20"><MarkdownRenderer content={project.content} /></article>
             </div>
         </div>
     );

@@ -19,13 +19,14 @@ export function LanguageSwitcher() {
         // Replace current locale in path with new locale
         const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
         startTransition(() => {
-            router.push(newPath);
+            router.push(newPath + window.location.search + window.location.hash);
         });
     };
 
     return (
         <div className="relative">
             <select
+                aria-label={locale === 'zh' ? '切换语言' : '言語を切り替える'}
                 value={locale}
                 onChange={(e) => handleChange(e.target.value)}
                 disabled={isPending}

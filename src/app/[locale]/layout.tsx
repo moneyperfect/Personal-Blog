@@ -24,14 +24,14 @@ export default async function LocaleLayout({ children, params }: Props) {
     const messages = await getMessages();
 
     return (
-        <html lang={locale}>
-            <body className="min-h-screen flex flex-col">
+        <div className="public-site" lang={locale}>
+            <div className="min-h-screen flex flex-col">
                 <NextIntlClientProvider messages={messages}>
                     <Header />
-                    <main className="flex-1">{children}</main>
+                    <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
                     <Footer />
                 </NextIntlClientProvider>
-            </body>
-        </html>
+            </div>
+        </div>
     );
 }

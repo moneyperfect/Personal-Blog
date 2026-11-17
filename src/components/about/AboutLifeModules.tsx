@@ -2,7 +2,6 @@
 
 import { motion, useAnimationControls, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import IntjArchitectIllustration from './IntjArchitectIllustration';
 import type { AboutPageContent, AboutPreferenceCard, AboutWorkCard } from './types';
@@ -193,6 +192,8 @@ export default function AboutLifeModules({ locale, content }: AboutLifeModulesPr
                         <img
                             src={content.personality.photoSrc}
                             alt={content.personality.photoAlt}
+                            loading="lazy"
+                            decoding="async"
                             className="about-photo-card__image"
                         />
                     </div>
@@ -402,7 +403,7 @@ export default function AboutLifeModules({ locale, content }: AboutLifeModulesPr
             <div className="about-link-row" aria-label={copy.profileLinks}>
                 {footerLinks.map((item) =>
                     item.kind === 'internal' ? (
-                        <Link
+                        <a
                             key={item.key}
                             href={item.href}
                             className="about-link-icon"
@@ -410,7 +411,7 @@ export default function AboutLifeModules({ locale, content }: AboutLifeModulesPr
                             title={item.label}
                         >
                             {item.icon}
-                        </Link>
+                        </a>
                     ) : (
                         <a
                             key={item.key}
@@ -447,9 +448,9 @@ function WorkStage({ work, viewWorkLabel }: { work: AboutWorkCard; viewWorkLabel
                 <h4>{work.title}</h4>
                 <p>{work.summary}</p>
                 {work.href ? (
-                    <Link href={work.href} className="about-inline-link">
+                    <a href={work.href} className="about-inline-link">
                         {viewWorkLabel}
-                    </Link>
+                    </a>
                 ) : null}
             </div>
         </div>

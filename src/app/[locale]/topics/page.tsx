@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Locale } from '@/i18n/routing';
-import { getAllPosts, getAllPostTags, getAllCategories } from '@/lib/blog';
+import { getAllPosts } from '@/lib/blog';
 import { localeAlternates } from '@/lib/seo';
 
 type Props = {
@@ -27,8 +27,8 @@ export default async function TopicsPage({ params }: Props) {
 
     const t = await getTranslations({ locale, namespace: 'topics' });
     const posts = await getAllPosts(locale as Locale);
-    const tags = await getAllPostTags(locale as Locale);
-    const categories = await getAllCategories(locale as Locale);
+    const tags = [...new Set(posts.flatMap(post => post.frontmatter.tags))].sort();
+    const categories = [...new Set(posts.map(post => post.frontmatter.category).filter((category): category is string => !!category))].sort();
 
     // Build topic list from both tags and categories
     const topics: { name: string; type: 'tag' | 'category'; count: number }[] = [];
@@ -65,7 +65,7 @@ export default async function TopicsPage({ params }: Props) {
                             <Link
                                 key={`${topic.type}-${topic.name}`}
                                 href={`/${locale}/topics/${encodeURIComponent(topic.name)}`}
-                                className="card card-hover block p-5"
+                                className="card card-hover block p-6 sm:p-7"
                             >
                                 <div className="flex items-center justify-between mb-2">
                                     <span
@@ -78,7 +78,7 @@ export default async function TopicsPage({ params }: Props) {
                                         {topic.type === 'category' ? topic.name : `#${topic.name}`}
                                     </span>
                                     <span className="text-sm text-surface-500">
-                                        {topic.count} {topic.count === 1 ? 'article' : 'articles'}
+                                        {locale === 'zh' ? `${topic.count} 篇文章` : `${topic.count} 件の記事`}
                                     </span>
                                 </div>
                             </Link>
