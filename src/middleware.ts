@@ -7,12 +7,17 @@ const intlMiddleware = createMiddleware(routing);
 export default function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
-    // Only the locale landing page uses the self-contained WebGL experience.
-    // Blog, project, account and API routes keep their existing Next.js pages.
-    const homeLocale = pathname.match(/^\/(zh|ja)\/?$/)?.[1];
-    if (homeLocale) {
+    // Gracefully redirect legacy Japanese URLs to Chinese equivalents.
+    if (pathname === '/ja' || pathname.startsWith('/ja/')) {
         const destination = request.nextUrl.clone();
-        destination.pathname = `/experience/${homeLocale}.html`;
+        destination.pathname = pathname.replace(/^\/ja(?=\/|$)/, '/zh');
+        return NextResponse.redirect(destination, 308);
+    }
+
+    // Only the locale landing page uses the self-contained WebGL experience.
+    if (/^\/zh\/?$/.test(pathname)) {
+        const destination = request.nextUrl.clone();
+        destination.pathname = '/experience/zh.html';
         return NextResponse.rewrite(destination);
     }
 

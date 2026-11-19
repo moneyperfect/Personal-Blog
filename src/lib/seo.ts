@@ -47,7 +47,6 @@ export function localeAlternates(pathnameWithoutLocale: string, locale: Locale |
         canonical: absoluteUrl(`/${locale}${normalized}`),
         languages: {
             zh: absoluteUrl(`/zh${normalized}`),
-            ja: absoluteUrl(`/ja${normalized}`),
             'x-default': absoluteUrl(`/zh${normalized}`),
         },
     };
@@ -87,7 +86,7 @@ export function seoImageUrl(image?: string) {
 
 export function buildHomeJsonLd(locale: Locale | string) {
     const siteUrl = getSiteUrl();
-    const language = locale === 'ja' ? 'ja-JP' : 'zh-CN';
+    const language = locale ? 'zh-CN' : 'zh-CN';
 
     return {
         '@context': 'https://schema.org',
@@ -137,7 +136,7 @@ export function buildArticleJsonLd(input: ArticleJsonLdInput) {
         description: input.description,
         datePublished: input.datePublished,
         dateModified: input.dateModified,
-        inLanguage: input.locale === 'zh' ? 'zh-CN' : 'ja-JP',
+        inLanguage: 'zh-CN',
         mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': input.url,

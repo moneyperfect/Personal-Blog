@@ -1,48 +1,67 @@
 import { setRequestLocale } from 'next-intl/server';
+import { PaperImprint, PluckableRedThread } from '@/components/craft';
 import { localizedMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
     const { locale } = await params;
-    return localizedMetadata('/terms', locale, { title: locale === 'zh' ? '服务条款' : '利用規約' });
+    return localizedMetadata('/terms', locale, { title: '服务条款' });
 }
+
+const sections = [
+    {
+        title: '使用说明',
+        text: '访问并使用 nasbuild.dev 即表示你同意遵守本条款；条款可能随站点演进而适时更新。',
+    },
+    {
+        title: '内容与署名',
+        text: '站点上的文章、代码实验与视觉模型默认保留署名权；如需转载或二次使用，请注明出处或提前联系。',
+    },
+    {
+        title: '交易与观点声明',
+        text: '站内任何关于加密货币、市场或博弈的记录仅代表个人观察与复盘，不构成任何形式的投资建议。',
+    },
+    {
+        title: '免责声明',
+        text: '站内工具、实验项目与文章均按“现状”提供，使用过程中产生的风险由使用者自行承担。',
+    },
+];
 
 export default async function TermsPage({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
 
-    const content = locale === 'zh' ? {
-        title: '服务条款',
-        lastUpdated: '最后更新：2024年1月1日',
-        sections: [
-            { title: '使用条款', text: '使用本网站即表示您同意遵守这些条款。我们保留随时修改条款的权利。' },
-            { title: '数字产品', text: '所有数字产品均为一次性购买，不支持退款。购买后您将获得产品的使用权，但不包括转售权。' },
-            { title: '知识产权', text: '网站上的所有内容（包括文本、图像、代码）均受版权保护。未经许可不得复制或分发。' },
-            { title: '免责声明', text: '产品按"原样"提供，不保证适用于特定目的。使用产品的风险由用户自行承担。' },
-        ],
-    } : {
-        title: '利用規約',
-        lastUpdated: '最終更新：2024年1月1日',
-        sections: [
-            { title: '利用条件', text: '本ウェブサイトをご利用いただくことで、これらの規約に同意したものとみなされます。規約は予告なく変更される場合があります。' },
-            { title: 'デジタル製品', text: 'すべてのデジタル製品は一回限りの購入であり、返金には対応しておりません。購入後、製品の使用権が付与されますが、再販権は含まれません。' },
-            { title: '知的財産権', text: 'ウェブサイト上のすべてのコンテンツ（テキスト、画像、コード）は著作権で保護されています。許可なく複製または配布することはできません。' },
-            { title: '免責事項', text: '製品は「現状のまま」提供され、特定の目的への適合性は保証されません。製品の使用に伴うリスクはユーザーが負担します。' },
-        ],
-    };
-
     return (
-        <div className="py-12 sm:py-20">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h1 className="text-3xl sm:text-4xl font-bold text-surface-900 mb-2">{content.title}</h1>
-                <p className="text-surface-500 mb-10">{content.lastUpdated}</p>
-                {content.sections.map((section, i) => (
-                    <section key={i} className="mb-8">
-                        <h2 className="text-xl font-semibold text-surface-900 mb-3">{section.title}</h2>
-                        <p className="text-surface-600">{section.text}</p>
-                    </section>
-                ))}
+        <div className="page-shell">
+            <div className="page-container page-width-content">
+                <header className="page-header">
+                    <PaperImprint className="hidden sm:block absolute top-2 right-0 w-[140px] aspect-[6/5] opacity-40 -z-10" />
+                    <p className="editorial-section-num text-xs mb-3">LEGAL · 02</p>
+                    <h1 className="page-title">服务条款</h1>
+                    <p className="page-description">最后更新：2026 年 11 月</p>
+                    <div className="mt-6">
+                        <PluckableRedThread />
+                    </div>
+                </header>
+
+                <section className="section pb-16 space-y-5">
+                    {sections.map((section, idx) => (
+                        <article key={section.title} className="exhibit-card p-6 sm:p-8">
+                            <div className="flex items-baseline gap-3 mb-2.5">
+                                <span className="editorial-section-num text-sm text-[#a12e22]">
+                                    {String(idx + 1).padStart(2, '0')}
+                                </span>
+                                <h2 className="text-xl font-bold text-[#20170f]">
+                                    {section.title}
+                                </h2>
+                            </div>
+                            <p className="text-[15.5px] leading-8 text-[#5d4f40] pl-0 sm:pl-8">
+                                {section.text}
+                            </p>
+                        </article>
+                    ))}
+                </section>
             </div>
         </div>
     );

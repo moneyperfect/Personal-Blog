@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     locale: "zh_CN",
-    alternateLocale: "ja_JP",
     siteName: "nasbuild.dev",
     images: [
       {
@@ -76,14 +75,11 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 export default async function RootLayout({
   children,
-  params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ locale?: string }>;
 }>) {
-  const { locale } = await params;
   return (
-    <html lang={locale === 'ja' ? 'ja' : 'zh-CN'}>
+    <html lang="zh-CN">
       <body className="antialiased">
         <GoogleAnalytics />
         <PageViewTracker />

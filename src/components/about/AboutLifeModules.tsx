@@ -1,10 +1,12 @@
 'use client';
 
 import { motion, useAnimationControls, useReducedMotion } from 'framer-motion';
-import Image from 'next/image';
-import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, Code2, Home, Mail, Video } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { ParallaxLayer, PluckableRedThread, TiltExhibitCard } from '@/components/craft';
 import IntjArchitectIllustration from './IntjArchitectIllustration';
-import type { AboutPageContent, AboutPreferenceCard, AboutWorkCard } from './types';
+import type { AboutPageContent } from './types';
 
 interface AboutLifeModulesProps {
     locale: string;
@@ -14,512 +16,241 @@ interface AboutLifeModulesProps {
 export default function AboutLifeModules({ locale, content }: AboutLifeModulesProps) {
     const reduceMotion = useReducedMotion();
     const artControls = useAnimationControls();
-    const [activePreference, setActivePreference] = useState(0);
-    const [hoveredPreference, setHoveredPreference] = useState<number | null>(null);
-    const [activeWork, setActiveWork] = useState(0);
     const [isArtFocused, setIsArtFocused] = useState(false);
     const [supportsHover, setSupportsHover] = useState(false);
 
     useEffect(() => {
-        if (typeof window === 'undefined') {
-            return undefined;
-        }
-
+        if (typeof window === 'undefined') return undefined;
         const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
-        const syncHoverCapability = () => setSupportsHover(mediaQuery.matches);
-
-        syncHoverCapability();
-
-        mediaQuery.addEventListener('change', syncHoverCapability);
-        return () => mediaQuery.removeEventListener('change', syncHoverCapability);
+        const sync = () => setSupportsHover(mediaQuery.matches);
+        sync();
+        mediaQuery.addEventListener('change', sync);
+        return () => mediaQuery.removeEventListener('change', sync);
     }, []);
 
-    const currentWork = content.works[activeWork] ?? content.works[0];
-    const currentPreference = content.preferences[activePreference] ?? content.preferences[0];
-    const desktopActivePreference = hoveredPreference;
     const canUseHoverMotion = supportsHover && !reduceMotion;
-    const calibratorSignals = ['SCAN', 'ALIGN', 'LOCK'];
-
-    const copy = useMemo(
-        () =>
-            locale === 'zh'
-                ? {
-                      home: '首页',
-                      email: '邮箱',
-                      douyin: '抖音',
-                      previousWork: '查看上一个作品',
-                      nextWork: '查看下一个作品',
-                      viewWork: '查看作品',
-                      profileLinks: '个人链接',
-                      preferenceSelector: '偏好切换',
-                  }
-                : {
-                      home: 'ホーム',
-                      email: 'メール',
-                      douyin: '抖音',
-                      previousWork: '前の作品を見る',
-                      nextWork: '次の作品を見る',
-                      viewWork: '作品を見る',
-                      profileLinks: 'プロフィールリンク',
-                      preferenceSelector: '嗜好の切り替え',
-                  },
-        [locale],
-    );
-
-    const footerLinks = [
-        {
-            key: 'home',
-            href: `/${locale}`,
-            label: copy.home,
-            icon: <HomeIcon />,
-            kind: 'internal' as const,
-        },
-        {
-            key: 'email',
-            href: 'mailto:leizhen2046@gmail.com',
-            label: copy.email,
-            icon: <MailIcon />,
-            kind: 'mail' as const,
-        },
-        {
-            key: 'github',
-            href: 'https://github.com/moneyperfect',
-            label: 'GitHub',
-            icon: <GitHubIcon />,
-            kind: 'external' as const,
-        },
-        {
-            key: 'douyin',
-            href: 'https://v.douyin.com/BrWWZQDifn8/',
-            label: copy.douyin,
-            icon: <DouyinIcon />,
-            kind: 'external' as const,
-        },
-    ];
 
     const handleArtHoverStart = () => {
-        if (!canUseHoverMotion) {
-            return;
-        }
-
+        if (!canUseHoverMotion) return;
         setIsArtFocused(true);
-
         void artControls.start({
-            rotate: 5.5,
+            rotate: 4.5,
             x: 4,
-            y: 8,
-            scale: 1.01,
-            transition: {
-                duration: 0.62,
-                ease: [0.23, 1, 0.32, 1],
-            },
+            y: 6,
+            scale: 1.02,
+            transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
         });
     };
 
     const handleArtHoverEnd = () => {
-        if (!canUseHoverMotion) {
-            setIsArtFocused(false);
-            return;
-        }
-
         setIsArtFocused(false);
-
+        if (!canUseHoverMotion) return;
         void artControls.start({
             rotate: 0,
             x: 0,
             y: 0,
             scale: 1,
-            transition: {
-                duration: 0.76,
-                ease: [0.16, 1, 0.3, 1],
-            },
+            transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
         });
     };
 
+    const profileLinks = [
+        { key: 'home', href: `/${locale}`, label: '返回首页', icon: Home, external: false },
+        { key: 'email', href: 'mailto:leizhen2046@gmail.com', label: '邮箱', icon: Mail, external: false },
+        { key: 'github', href: 'https://github.com/moneyperfect', label: 'GitHub', icon: Code2, external: true },
+        { key: 'douyin', href: 'https://v.douyin.com/BrWWZQDifn8/', label: '抖音', icon: Video, external: true },
+    ];
+
     return (
-        <section className="about-life-stack">
-            <div className="about-grid about-grid--personality">
-                <article className="about-bento-card about-hover-spring about-personality-card">
-                    <span className="about-eyebrow">{content.personality.label}</span>
-                    <div className="about-personality-card__content">
-                        <div className="about-personality-card__copy">
-                            <h3 className="about-personality-card__title">{content.personality.title}</h3>
-                            <p className="about-personality-card__code">{content.personality.code}</p>
-                            <p className="about-personality-card__note">
-                                {content.personality.notePrefix}
-                                <a href={content.personality.noteLinkHref} target="_blank" rel="noreferrer">
-                                    {content.personality.noteLinkLabel}
-                                </a>
-                                {content.personality.noteSuffix}
-                            </p>
-                        </div>
+        <section className="space-y-8">
+            {/* INTJ Manuscript + Parallax Polaroid Portrait */}
+            <div className="about-personality-grid">
+                <ParallaxLayer offset={12}>
+                    <TiltExhibitCard maxTilt={2.6} className="h-full">
+                        <article className="about-personality-card h-full">
+                            <span className="about-eyebrow">{content.personality.label}</span>
+                            <div className="about-personality-card__content">
+                                <div>
+                                    <h3 className="about-personality-card__title">
+                                        {content.personality.title}
+                                    </h3>
+                                    <p className="about-personality-card__code">
+                                        {content.personality.code}
+                                    </p>
+                                    <p className="about-personality-card__note">
+                                        {content.personality.notePrefix}
+                                        <a
+                                            href={content.personality.noteLinkHref}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                        >
+                                            {content.personality.noteLinkLabel}
+                                        </a>
+                                        {content.personality.noteSuffix}
+                                    </p>
+                                </div>
 
-                        <div className="about-personality-card__art">
-                            <div
-                                className={`about-personality-card__artScene ${isArtFocused ? 'is-calibrated' : ''}`}
-                                onMouseEnter={handleArtHoverStart}
-                                onMouseLeave={handleArtHoverEnd}
-                            >
-                                <div className="about-personality-card__grid" aria-hidden="true" />
-                                <div className="about-personality-card__trajectory" aria-hidden="true">
-                                    <span className="about-personality-card__beam" />
-                                    <span className="about-personality-card__node about-personality-card__node--one" />
-                                    <span className="about-personality-card__node about-personality-card__node--two" />
-                                    <span className="about-personality-card__node about-personality-card__node--three" />
-                                    <span className="about-personality-card__focus-ring" />
-                                </div>
-                                <div className="about-personality-card__signal" aria-hidden="true">
-                                    {calibratorSignals.map((item) => (
-                                        <span key={item}>{item}</span>
-                                    ))}
-                                </div>
-                                <motion.div
-                                    className={`about-personality-card__artInner ${isArtFocused ? 'is-focused' : ''}`}
-                                    initial={{ rotate: 0, x: 0, y: 0, scale: 1 }}
-                                    animate={artControls}
-                                    style={canUseHoverMotion ? { transformOrigin: '72% 86%' } : undefined}
+                                <div
+                                    className={`about-personality-card__artScene ${
+                                        isArtFocused ? 'is-calibrated' : ''
+                                    }`}
+                                    onMouseEnter={handleArtHoverStart}
+                                    onMouseLeave={handleArtHoverEnd}
                                 >
-                                    <IntjArchitectIllustration className="about-personality-card__illustration" />
-                                </motion.div>
+                                    <div className="about-personality-card__grid" aria-hidden="true" />
+                                    <div className="about-personality-card__signal" aria-hidden="true">
+                                        <span>INTJ</span>
+                                        <span>STRATEGY</span>
+                                    </div>
+                                    <motion.div
+                                        className="about-personality-card__artInner"
+                                        initial={{ rotate: 0, x: 0, y: 0, scale: 1 }}
+                                        animate={artControls}
+                                        style={
+                                            canUseHoverMotion
+                                                ? { transformOrigin: '72% 86%' }
+                                                : undefined
+                                        }
+                                    >
+                                        <IntjArchitectIllustration className="about-personality-card__illustration" />
+                                    </motion.div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                </article>
+                        </article>
+                    </TiltExhibitCard>
+                </ParallaxLayer>
 
-                <article className="about-bento-card about-hover-spring about-photo-card">
-                    <div className="about-photo-card__media">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                            src={content.personality.photoSrc}
-                            alt={content.personality.photoAlt}
-                            loading="lazy"
-                            decoding="async"
-                            className="about-photo-card__image"
-                        />
-                    </div>
-                </article>
-            </div>
-
-            <article className="about-bento-card about-hover-spring about-work-card">
-                <div className="about-work-card__header">
-                    <div>
-                        <span className="about-eyebrow">{content.worksTitle}</span>
-                        <h3 className="about-section-title about-section-title--compact">{content.worksTitle}</h3>
-                    </div>
-                    <div className="about-work-card__controls">
-                        <button
-                            type="button"
-                            className="about-carousel-button"
-                            onClick={() => setActiveWork((current) => (current === 0 ? content.works.length - 1 : current - 1))}
-                            aria-label={copy.previousWork}
+                <ParallaxLayer offset={-16} rotateFrom={2.4} rotateTo={-0.6}>
+                    <div className="exhibit-card about-polaroid-stage h-full">
+                        <motion.figure
+                            whileHover={reduceMotion ? undefined : { rotate: -1.2, y: -3 }}
+                            transition={{ type: 'spring', stiffness: 210, damping: 15 }}
+                            style={{ transformOrigin: '86% 6%' }}
+                            className="about-polaroid-frame"
                         >
-                            ←
-                        </button>
-                        <button
-                            type="button"
-                            className="about-carousel-button"
-                            onClick={() => setActiveWork((current) => (current + 1) % content.works.length)}
-                            aria-label={copy.nextWork}
-                        >
-                            →
-                        </button>
-                    </div>
-                </div>
-
-                {currentWork ? <WorkStage work={currentWork} viewWorkLabel={copy.viewWork} /> : null}
-
-                <div className="about-work-card__thumbs">
-                    {content.works.map((item, index) => (
-                        <button
-                            key={item.title}
-                            type="button"
-                            className={`about-work-thumb ${index === activeWork ? 'is-active' : ''}`}
-                            onClick={() => setActiveWork(index)}
-                            aria-pressed={index === activeWork}
-                        >
-                            <div className="about-work-thumb__image">
-                                <Image
-                                    src={item.imageSrc}
-                                    alt={item.imageAlt}
-                                    fill
-                                    className="object-cover"
-                                    sizes="150px"
-                                />
-                            </div>
-                            <span>{item.title}</span>
-                        </button>
-                    ))}
-                </div>
-            </article>
-
-            <div className="about-grid about-grid--games">
-                {content.games.map((item) => (
-                    <motion.article
-                        key={item.imageAlt}
-                        whileHover={canUseHoverMotion ? { y: -4 } : undefined}
-                        transition={{ duration: 0.24, ease: 'easeOut' }}
-                        className="about-bento-card about-hover-spring about-game-card"
-                    >
-                        <div className="about-game-card__media">
-                            <Image
-                                src={item.imageSrc}
-                                alt={item.imageAlt}
-                                fill
-                                className="object-cover"
-                                sizes="560px"
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                                src="/assets/contact/red-thread-clip-v1.webp"
+                                alt=""
+                                aria-hidden="true"
+                                width={64}
+                                height={96}
+                                className="about-polaroid-clip"
                             />
-                        </div>
-                        {item.label ? <span className="about-game-card__label">{item.label}</span> : null}
-                    </motion.article>
-                ))}
+                            <div className="about-polaroid-photo">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src={content.personality.photoSrc}
+                                    alt={content.personality.photoAlt}
+                                    loading="eager"
+                                    decoding="async"
+                                />
+                            </div>
+                            <figcaption className="about-polaroid-caption">
+                                <span>{content.personality.photoLabel}</span>
+                                <span>2026</span>
+                            </figcaption>
+                        </motion.figure>
+                    </div>
+                </ParallaxLayer>
             </div>
 
-            <article className="about-bento-card about-hover-spring about-preference-card">
-                <div className="about-preference-card__header">
-                    <span className="about-eyebrow">{content.preferencesTitle}</span>
-                    <h3 className="about-section-title about-section-title--compact">{content.preferencesTitle}</h3>
+            {/* Compact Works Strip */}
+            <div className="space-y-4">
+                <div className="flex items-end justify-between gap-4">
+                    <div>
+                        <span className="about-eyebrow">SELECTED WORKS</span>
+                        <h3 className="about-section-heading">{content.worksTitle}</h3>
+                    </div>
+                    <Link href={`/${locale}/projects`} className="text-link-craft text-sm">
+                        <span>看看全部项目</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                    </Link>
                 </div>
 
-                <div
-                    className="about-preference-panels about-preference-panels--desktop"
-                    onMouseLeave={() => {
-                        if (canUseHoverMotion) {
-                            setHoveredPreference(null);
-                        }
-                    }}
-                >
-                    {content.preferences.map((item, index) => {
-                        const active = desktopActivePreference === index;
-
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {content.works.map((work, idx) => {
+                        const isHtml = work.href.endsWith('.html');
+                        const CardLink = isHtml ? 'a' : Link;
                         return (
-                            <button
-                                key={item.title}
-                                type="button"
-                                className={`about-preference-panel ${active ? 'is-active' : ''}`}
-                                onMouseEnter={() => {
-                                    if (canUseHoverMotion) {
-                                        setHoveredPreference(index);
-                                    }
-                                }}
-                                onFocus={() => setHoveredPreference(index)}
-                                onClick={() => {
-                                    setActivePreference(index);
-                                    setHoveredPreference(index);
-                                }}
-                                aria-pressed={active}
-                            >
-                                <PreferenceMedia
-                                    item={item}
-                                    sizes="(max-width: 900px) 100vw, (max-width: 1280px) 38vw, 540px"
-                                    position={item.imagePosition}
-                                />
-                                <div className="about-preference-panel__overlay" />
-                                <div className="about-preference-panel__peek">
-                                    <span>{item.label}</span>
-                                    <strong>{item.title}</strong>
-                                </div>
-                                <div className="about-preference-panel__content">
-                                    <span className="about-preference-panel__status">{item.label}</span>
-                                    <h4>{item.title}</h4>
-                                    <p>{item.subtitle}</p>
-                                </div>
-                            </button>
+                            <TiltExhibitCard key={work.title} maxTilt={3.2} className="h-full">
+                                <CardLink
+                                    href={work.href}
+                                    className="group p-6 flex flex-col justify-between h-full min-h-[164px]"
+                                >
+                                    <div>
+                                        <div className="flex items-center justify-between gap-2 mb-3">
+                                            <span className="editorial-section-num text-xs text-[#a12e22]">
+                                                {String(idx + 1).padStart(2, '0')} · {work.meta}
+                                            </span>
+                                            <ArrowUpRight className="h-4 w-4 text-[#8b7b69] group-hover:text-[#a12e22] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                                        </div>
+                                        <h4 className="text-lg font-bold text-[#20170f] group-hover:text-[#962e23] transition-colors">
+                                            {work.title}
+                                        </h4>
+                                        <p className="mt-2 text-sm leading-6 text-[#6d5f4f]">
+                                            {work.summary}
+                                        </p>
+                                    </div>
+                                </CardLink>
+                            </TiltExhibitCard>
                         );
                     })}
                 </div>
+            </div>
 
-                {currentPreference ? (
-                    <div className="about-preference-mobile">
-                        <div className="about-preference-mobile__tabs" aria-label={copy.preferenceSelector}>
-                            {content.preferences.map((item, index) => (
-                                <button
-                                    key={item.title}
-                                    type="button"
-                                    className={`about-preference-mobile__tab ${index === activePreference ? 'is-active' : ''}`}
-                                    onClick={() => setActivePreference(index)}
-                                    aria-pressed={index === activePreference}
-                                >
-                                    {item.label}
-                                </button>
-                            ))}
-                        </div>
+            <PluckableRedThread />
 
-                        <div className="about-preference-mobile__stage">
-                            <PreferenceMedia
-                                item={currentPreference}
-                                sizes="100vw"
-                                position={currentPreference.mobileImagePosition || currentPreference.imagePosition}
-                            />
-                            <div className="about-preference-mobile__overlay" />
-                            <div className="about-preference-mobile__copy">
-                                <span className="about-preference-mobile__status">{currentPreference.label}</span>
-                                <h4>{currentPreference.title}</h4>
-                                <p>{currentPreference.subtitle}</p>
-                            </div>
-                        </div>
-                    </div>
-                ) : null}
-            </article>
-
-            <div className="about-grid about-grid--info">
-                <article className="about-bento-card about-hover-spring about-stats-card">
-                    <span className="about-eyebrow about-eyebrow--light">{content.info.principlesTitle}</span>
-                    <div className="about-principles-list">
-                        {content.info.principles.map((item) => (
-                            <div key={item.title} className="about-principle-card">
-                                <div className="about-principle-card__title">{item.title}</div>
-                                <p>{item.description}</p>
-                            </div>
-                        ))}
-                    </div>
-                </article>
-
-                <article className="about-bento-card about-hover-spring about-about-card">
-                    <div className="about-about-card__block">
+            {/* Concise Closing Note */}
+            <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-5">
+                <TiltExhibitCard maxTilt={2.2}>
+                    <article className="p-7 sm:p-8 space-y-4">
                         <span className="about-eyebrow">{content.info.aboutTitle}</span>
-                        <div className="about-about-card__paragraphs">
+                        <div className="space-y-3.5 text-[15.5px] leading-8 text-[#4e4236]">
                             {content.info.aboutParagraphs.map((paragraph) => (
                                 <p key={paragraph}>{paragraph}</p>
                             ))}
                         </div>
-                    </div>
-                    <div className="about-about-card__block">
-                        <span className="about-eyebrow">{content.info.educationTitle}</span>
-                        <p className="about-about-card__metaLine">{content.info.educationBody}</p>
-                    </div>
-                    <div className="about-about-card__block">
-                        <span className="about-eyebrow">{content.info.currentTitle}</span>
-                        <p className="about-about-card__metaLine">{content.info.currentBody}</p>
-                    </div>
-                </article>
+                    </article>
+                </TiltExhibitCard>
+
+                <TiltExhibitCard maxTilt={2.6}>
+                    <article className="p-7 sm:p-8 flex flex-col justify-between gap-6 h-full">
+                        <div>
+                            <span className="about-eyebrow">{content.info.currentTitle}</span>
+                            <p className="mt-2.5 text-base font-semibold leading-7 text-[#20170f]">
+                                {content.info.currentBody}
+                            </p>
+                        </div>
+
+                        <div className="pt-5 border-t border-[#b89a68]/30">
+                            <span className="about-eyebrow">{content.info.educationTitle}</span>
+                            <p className="mt-2.5 text-[15px] leading-7 text-[#5d4f40]">
+                                {content.info.educationBody}
+                            </p>
+                        </div>
+                    </article>
+                </TiltExhibitCard>
             </div>
 
-            <article className="about-bento-card about-hover-spring about-route-card">
-                <span className="about-eyebrow">{content.narrative.routeTitle}</span>
-                <h3 className="about-section-title about-section-title--compact">{content.narrative.routeTitle}</h3>
-                <p className="about-route-card__intro">{content.narrative.routeIntro}</p>
-            </article>
-
-            <div className="about-link-row" aria-label={copy.profileLinks}>
-                {footerLinks.map((item) =>
-                    item.kind === 'internal' ? (
+            {/* Profile links */}
+            <div className="about-link-row" aria-label="个人链接">
+                {profileLinks.map((item) => {
+                    const Icon = item.icon;
+                    return (
                         <a
                             key={item.key}
                             href={item.href}
+                            target={item.external ? '_blank' : undefined}
+                            rel={item.external ? 'noreferrer' : undefined}
                             className="about-link-icon"
-                            aria-label={item.label}
-                            title={item.label}
                         >
-                            {item.icon}
+                            <Icon />
+                            <span>{item.label}</span>
                         </a>
-                    ) : (
-                        <a
-                            key={item.key}
-                            href={item.href}
-                            target={item.kind === 'external' ? '_blank' : undefined}
-                            rel={item.kind === 'external' ? 'noreferrer' : undefined}
-                            className="about-link-icon"
-                            aria-label={item.label}
-                            title={item.label}
-                        >
-                            {item.icon}
-                        </a>
-                    ),
-                )}
+                    );
+                })}
             </div>
         </section>
-    );
-}
-
-function WorkStage({ work, viewWorkLabel }: { work: AboutWorkCard; viewWorkLabel: string }) {
-    return (
-        <div className="about-work-card__stage">
-            <div className="about-work-card__media">
-                <Image
-                    src={work.imageSrc}
-                    alt={work.imageAlt}
-                    fill
-                    className="object-cover"
-                    sizes="900px"
-                />
-            </div>
-            <div className="about-work-card__body">
-                <span className="about-work-card__meta">{work.meta}</span>
-                <h4>{work.title}</h4>
-                <p>{work.summary}</p>
-                {work.href ? (
-                    <a href={work.href} className="about-inline-link">
-                        {viewWorkLabel}
-                    </a>
-                ) : null}
-            </div>
-        </div>
-    );
-}
-
-function PreferenceMedia({
-    item,
-    position,
-    sizes,
-}: {
-    item: AboutPreferenceCard;
-    position?: string;
-    sizes: string;
-}) {
-    return (
-        <div className="about-preference-panel__media">
-            <Image
-                src={item.imageSrc}
-                alt={item.imageAlt}
-                fill
-                className="about-preference-panel__image object-cover"
-                sizes={sizes}
-                style={position ? { objectPosition: position } : undefined}
-            />
-        </div>
-    );
-}
-
-function HomeIcon() {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-                fill="currentColor"
-                d="M12 3.4 4 9.7V20a1 1 0 0 0 1 1h4.8a1 1 0 0 0 1-1v-4.5h2.4V20a1 1 0 0 0 1 1H19a1 1 0 0 0 1-1V9.7l-8-6.3Z"
-            />
-        </svg>
-    );
-}
-
-function MailIcon() {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-                fill="currentColor"
-                d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Zm2 .5 6 4.5L18 7H6Zm12 2.5-5.4 4.04a1 1 0 0 1-1.2 0L6 9.5v8a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-8Z"
-            />
-        </svg>
-    );
-}
-
-function GitHubIcon() {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-                fill="currentColor"
-                d="M12 .7a11.3 11.3 0 0 0-3.57 22.02c.56.1.77-.24.77-.55v-1.93c-3.13.68-3.8-1.34-3.8-1.34-.5-1.3-1.24-1.64-1.24-1.64-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.5-.28-5.13-1.25-5.13-5.58 0-1.23.44-2.24 1.15-3.03-.12-.28-.5-1.42.1-2.95 0 0 .95-.3 3.1 1.16a10.75 10.75 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.6 1.53.22 2.67.1 2.95.72.79 1.15 1.8 1.15 3.03 0 4.34-2.64 5.3-5.15 5.57.4.35.77 1.04.77 2.1v3.12c0 .31.2.66.78.55A11.3 11.3 0 0 0 12 .7Z"
-            />
-        </svg>
-    );
-}
-
-function DouyinIcon() {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-                fill="currentColor"
-                d="M14.4 2.8c.46 2.3 1.84 4.1 3.98 5.06v2.54a8.34 8.34 0 0 1-3.25-1.03v5.44c0 3.8-3.03 6.5-6.7 6.5A6.52 6.52 0 0 1 2 14.77c0-3.6 2.9-6.57 6.55-6.57.39 0 .77.04 1.15.12v2.72a3.84 3.84 0 0 0-1.15-.18 3.88 3.88 0 0 0-3.9 3.9 3.83 3.83 0 0 0 3.78 3.9c2.08 0 3.92-1.5 3.92-3.77V2.8h2.05Z"
-            />
-        </svg>
     );
 }

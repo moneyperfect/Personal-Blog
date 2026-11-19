@@ -13,13 +13,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Pick<Props, 'params'>) {
     const { locale } = await params;
-    const isZh = locale === 'zh';
 
     return {
-        title: isZh ? '博客' : 'ブログ',
-        description: isZh
-            ? '产品思考、技术分享与创业心得。按标签快速筛选主题。'
-            : 'プロダクト思考、技術共有、起業の知見。タグで素早く絞り込み。',
+        title: '文章',
+        description: '把反复琢磨过的问题记下来——关于博弈、交易、AI 与日常观察。',
         alternates: localeAlternates('/blog', locale as Locale),
     };
 }
@@ -30,8 +27,14 @@ export default async function BlogPage({ params, searchParams }: Props) {
     setRequestLocale(locale);
 
     const posts = await getAllPosts(locale as Locale);
-    const allTags = [...new Set(posts.flatMap(post => post.frontmatter.tags))].sort();
-    const allCategories = [...new Set(posts.map(post => post.frontmatter.category).filter((category): category is string => !!category))].sort();
+    const allTags = [...new Set(posts.flatMap((post) => post.frontmatter.tags))].sort();
+    const allCategories = [
+        ...new Set(
+            posts
+                .map((post) => post.frontmatter.category)
+                .filter((cat): cat is string => !!cat),
+        ),
+    ].sort();
     const initialTag = tag && allTags.includes(tag) ? tag : undefined;
     const initialCategory =
         category && allCategories.includes(category) ? category : undefined;

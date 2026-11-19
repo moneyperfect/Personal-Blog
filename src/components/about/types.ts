@@ -1,5 +1,6 @@
 export interface AboutHeroContent {
     pageTitle: string;
+    pageSubtitle: string;
     floatingPills: string[];
     avatarSrc: string;
     avatarAlt: string;
@@ -11,11 +12,32 @@ export interface AboutHeroContent {
     idealBody: string;
 }
 
+export interface AboutDeskQuote {
+    source: string;
+    quote: string;
+    note: string;
+}
+
+export interface AboutDeskContent {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    quotes: AboutDeskQuote[];
+    craftLabel: string;
+    craftTitle: string;
+    craftBody: string;
+    rhythmLabel: string;
+    rhythmTitle: string;
+    rhythmBody: string;
+    noteLabel: string;
+    noteBody: string;
+    noteSign: string;
+}
+
 export interface AboutCareerTimelineItem {
     date: string;
     title: string;
     description: string;
-    tone: 'blue' | 'yellow' | 'green';
     progress: string;
 }
 
@@ -44,46 +66,20 @@ export interface AboutPersonalityContent {
     photoAlt: string;
 }
 
-export interface AboutWorkCard {
+export interface AboutWorkExhibit {
     title: string;
     summary: string;
-    imageSrc: string;
-    imageAlt: string;
     meta: string;
-    href?: string;
-}
-
-export interface AboutGameCard {
-    label: string;
-    imageSrc: string;
-    imageAlt: string;
-}
-
-export interface AboutPreferenceCard {
-    label: string;
-    title: string;
-    subtitle: string;
-    imageSrc: string;
-    imageAlt: string;
-    imagePosition?: string;
-    mobileImagePosition?: string;
-    href?: string;
+    href: string;
 }
 
 export interface AboutInfoContent {
-    principlesTitle: string;
-    principles: Array<{ title: string; description: string }>;
     aboutTitle: string;
     aboutParagraphs: string[];
     educationTitle: string;
     educationBody: string;
     currentTitle: string;
     currentBody: string;
-}
-
-export interface AboutNarrativeContent {
-    routeTitle: string;
-    routeIntro: string;
 }
 
 export interface AboutSupportContent {
@@ -98,15 +94,10 @@ export interface AboutSupportContent {
 
 export interface AboutPageContent {
     hero: AboutHeroContent;
+    desk: AboutDeskContent;
     skills: AboutSkillContent;
     personality: AboutPersonalityContent;
     worksTitle: string;
-    works: AboutWorkCard[];
-    gamesTitle: string;
-    games: AboutGameCard[];
-    preferencesTitle: string;
-    preferences: AboutPreferenceCard[];
+    works: AboutWorkExhibit[];
     info: AboutInfoContent;
-    narrative: AboutNarrativeContent;
-    support?: AboutSupportContent;
 }

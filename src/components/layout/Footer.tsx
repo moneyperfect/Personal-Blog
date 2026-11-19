@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+import { CottonContactNote } from '@/components/craft';
 
 export async function Footer() {
     const [t, locale] = await Promise.all([getTranslations('footer'), getLocale()]);
@@ -7,44 +8,67 @@ export async function Footer() {
 
     return (
         <footer className="editorial-footer">
-            <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-                    <div className="flex flex-col items-center md:items-start gap-2">
-                        <a
-                            href={`/${locale}`}
-                            className="flex items-center gap-2 font-semibold text-lg text-surface-900"
-                        >
-                            <span className="editorial-wordmark">nasbuild.dev</span>
-                        </a>
-                        <p className="text-sm text-surface-600">
-                            © {currentYear} Nas
+            <div className="page-container page-width">
+                <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_auto] items-center gap-12 lg:gap-10">
+                    <div className="flex flex-col items-start gap-5">
+                        <div>
+                            <a
+                                href={`/${locale}`}
+                                className="editorial-wordmark text-[26px]"
+                            >
+                                nasbuild.dev
+                            </a>
+                            <p className="mt-2.5 max-w-md text-sm leading-7 text-[#776653]">
+                                慢一点看，随手留些记录。
+                            </p>
+                        </div>
+
+                        <nav className="flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-[#5d4f40]" aria-label="页脚导航">
+                            <Link
+                                href={`/${locale}/blog`}
+                                className="hover:text-[#962e23] transition-colors"
+                            >
+                                文章
+                            </Link>
+                            <Link
+                                href={`/${locale}/projects`}
+                                className="hover:text-[#962e23] transition-colors"
+                            >
+                                项目
+                            </Link>
+                            <Link
+                                href={`/${locale}/topics`}
+                                className="hover:text-[#962e23] transition-colors"
+                            >
+                                主题
+                            </Link>
+                            <Link
+                                href={`/${locale}/about`}
+                                className="hover:text-[#962e23] transition-colors"
+                            >
+                                {t('about')}
+                            </Link>
+                            <Link
+                                href={`/${locale}/privacy`}
+                                className="hover:text-[#962e23] transition-colors"
+                            >
+                                {t('privacy')}
+                            </Link>
+                            <Link
+                                href={`/${locale}/terms`}
+                                className="hover:text-[#962e23] transition-colors"
+                            >
+                                {t('terms')}
+                            </Link>
+                        </nav>
+
+                        <p className="text-xs tracking-[0.06em] text-[#8b7b69]">
+                            © {currentYear} Nas · Crafted on warm cotton paper
                         </p>
                     </div>
 
-                    <nav className="flex flex-wrap justify-center gap-6">
-                        <Link
-                            href={`/${locale}/about`}
-                            className="text-sm text-surface-600 hover:text-accent transition-colors"
-                        >
-                            {t('about')}
-                        </Link>
-                        <Link
-                            href={`/${locale}/privacy`}
-                            className="text-sm text-surface-600 hover:text-accent transition-colors"
-                        >
-                            {t('privacy')}
-                        </Link>
-                        <Link
-                            href={`/${locale}/terms`}
-                            className="text-sm text-surface-600 hover:text-accent transition-colors"
-                        >
-                            {t('terms')}
-                        </Link>
-                    </nav>
-
-                    <div className="flex flex-col items-center md:items-end gap-1">
-                        <p className="text-sm font-medium text-surface-700">{t('contact')}</p>
-                        <p className="text-sm text-surface-600">{t('wechat')}: Different709world</p>
+                    <div className="pt-6 lg:pt-2 flex justify-start lg:justify-end">
+                        <CottonContactNote />
                     </div>
                 </div>
             </div>

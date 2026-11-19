@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView, Variants } from 'framer-motion';
+import { motion, useInView, useReducedMotion, Variants } from 'framer-motion';
 import { useRef } from 'react';
 
 interface RevealProps {
@@ -11,27 +11,37 @@ interface RevealProps {
     direction?: 'up' | 'down' | 'left' | 'right' | 'none';
 }
 
+const PAPER_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function Reveal({ children, width = '100%', delay = 0, className = '', direction = 'up' }: RevealProps) {
     const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, amount: 0.2 });
+    const isInView = useInView(ref, { once: true, amount: 0.12 });
+    const reduceMotion = useReducedMotion();
 
     const getInitialProps = () => {
+        if (reduceMotion) return { opacity: 1 };
         switch (direction) {
-            case 'up': return { opacity: 0, y: 30 };
-            case 'down': return { opacity: 0, y: -30 };
-            case 'left': return { opacity: 0, x: 30 };
-            case 'right': return { opacity: 0, x: -30 };
+            case 'up': return { opacity: 0, y: 20 };
+            case 'down': return { opacity: 0, y: -20 };
+            case 'left': return { opacity: 0, x: 20 };
+            case 'right': return { opacity: 0, x: -20 };
             case 'none': return { opacity: 0 };
-            default: return { opacity: 0, y: 30 };
+            default: return { opacity: 0, y: 20 };
         }
     };
 
     const getAnimateProps = () => {
         switch (direction) {
-            case 'up': case 'down': return { opacity: 1, y: 0 };
-            case 'left': case 'right': return { opacity: 1, x: 0 };
-            case 'none': return { opacity: 1 };
-            default: return { opacity: 1, y: 0 };
+            case 'up':
+            case 'down':
+                return { opacity: 1, y: 0 };
+            case 'left':
+            case 'right':
+                return { opacity: 1, x: 0 };
+            case 'none':
+                return { opacity: 1 };
+            default:
+                return { opacity: 1, y: 0 };
         }
     };
 
@@ -39,8 +49,8 @@ export function Reveal({ children, width = '100%', delay = 0, className = '', di
         <div ref={ref} style={{ width }} className={className}>
             <motion.div
                 initial={getInitialProps()}
-                animate={isInView ? getAnimateProps() : getInitialProps()}
-                transition={{ duration: 0.5, delay: delay, ease: 'easeOut' }}
+                animate={isInView || reduceMotion ? getAnimateProps() : getInitialProps()}
+                transition={{ duration: 0.52, delay, ease: PAPER_EASE }}
             >
                 {children}
             </motion.div>
@@ -48,7 +58,6 @@ export function Reveal({ children, width = '100%', delay = 0, className = '', di
     );
 }
 
-// 供列表使用的 Stagger Group
 interface StaggerGroupProps {
     children: React.ReactNode;
     className?: string;
@@ -56,15 +65,16 @@ interface StaggerGroupProps {
 }
 
 export function StaggerGroup({ children, className = '', delayOrder = 0 }: StaggerGroupProps) {
+    const reduceMotion = useReducedMotion();
     const container = {
-        hidden: { opacity: 0 },
+        hidden: { opacity: reduceMotion ? 1 : 0 },
         show: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.1,
-                delayChildren: delayOrder * 0.1
-            }
-        }
+                staggerChildren: reduceMotion ? 0 : 0.075,
+                delayChildren: reduceMotion ? 0 : delayOrder * 0.08,
+            },
+        },
     };
 
     return (
@@ -72,7 +82,7 @@ export function StaggerGroup({ children, className = '', delayOrder = 0 }: Stagg
             variants={container}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: true, amount: 0.08 }}
             className={className}
         >
             {children}
@@ -80,10 +90,9 @@ export function StaggerGroup({ children, className = '', delayOrder = 0 }: Stagg
     );
 }
 
-// 供列表项引用的 item variants
 export const staggerItem: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } }
+    hidden: { opacity: 0, y: 16 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.48, ease: PAPER_EASE } },
 };
 
 interface StaggerItemProps {

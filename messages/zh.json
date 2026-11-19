@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "title": "NAS Build",
-    "description": "产品思考、技术分享与创业心得"
+    "title": "Nas · nasbuild.dev",
+    "description": "我是 Nas，认识一下。这里留着平时写的文章、做的东西和一些日常切片。"
   },
   "nav": {
-    "blog": "博客",
+    "blog": "文章",
     "projects": "项目",
     "about": "关于"
   },
@@ -12,42 +12,42 @@
     "about": "关于",
     "privacy": "隐私政策",
     "terms": "服务条款",
-    "contact": "联系我",
-    "wechat": "微信"
+    "contact": "认识一下",
+    "wechat": "微信号"
   },
   "home": {
     "intro": {
-      "kicker": "核心定位",
+      "kicker": "关于",
       "cta": "了解更多"
     },
     "projects": {
-      "title": "项目作品",
+      "title": "项目",
       "viewAll": "查看全部"
     },
     "latestBlog": {
-      "title": "博客",
+      "title": "文章",
       "viewAll": "查看全部"
     }
   },
   "projects": {
     "title": "项目",
-    "description": "我的作品与开源项目",
+    "description": "想到什么，就试着把它做出来。",
     "techStack": "技术栈",
     "visit": "访问项目",
-    "source": "源码"
+    "source": "查看源码"
   },
   "blog": {
-    "title": "博客",
-    "description": "产品思考、技术分享与创业心得",
+    "title": "文章",
+    "description": "把一些反复想过的问题留在这里。",
     "filterAll": "全部",
-    "relatedPosts": "相关文章"
+    "relatedPosts": "延伸阅读"
   },
   "topics": {
     "title": "主题",
-    "description": "按主题浏览所有文章"
+    "description": "按主题翻看之前写过的东西。"
   },
   "about": {
-    "title": "关于我们"
+    "title": "关于 Nas"
   },
   "privacy": {
     "title": "隐私政策"
@@ -56,9 +56,9 @@
     "title": "服务条款"
   },
   "common": {
-    "readMore": "阅读更多",
+    "readMore": "阅读全文",
     "backTo": "返回",
     "loading": "加载中...",
-    "notFound": "未找到内容"
+    "notFound": "暂无匹配内容"
   }
 }
