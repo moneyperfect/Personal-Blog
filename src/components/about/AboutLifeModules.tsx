@@ -1,10 +1,23 @@
 'use client';
 
-import { motion, useAnimationControls, useReducedMotion } from 'framer-motion';
+import {
+    motion,
+    useMotionValueEvent,
+    useReducedMotion,
+    useScroll,
+    useTransform,
+} from 'framer-motion';
 import { ArrowUpRight, Code2, Home, Mail, Video } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { ParallaxLayer, PluckableRedThread, TiltExhibitCard } from '@/components/craft';
+import { useRef, useState, useSyncExternalStore } from 'react';
+import {
+    KineticText,
+    ParallaxLayer,
+    PendulumPinCard,
+    PluckableRedThread,
+    ShadowBoxFrame,
+    TiltExhibitCard,
+} from '@/components/craft';
 import IntjArchitectIllustration from './IntjArchitectIllustration';
 import type { AboutPageContent } from './types';
 
@@ -13,61 +26,112 @@ interface AboutLifeModulesProps {
     content: AboutPageContent;
 }
 
+const CHESS_OPENINGS = ['E4 → C5', 'D4 → NF6', 'NF3 → D5'];
+
+function subscribeFinePointer(cb: () => void) {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    mq.addEventListener('change', cb);
+    return () => mq.removeEventListener('change', cb);
+}
+
+function getFinePointerSnapshot(): boolean {
+    return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+}
+
+function getFinePointerServerSnapshot(): boolean {
+    return false;
+}
+
 export default function AboutLifeModules({ locale, content }: AboutLifeModulesProps) {
-    const reduceMotion = useReducedMotion();
-    const artControls = useAnimationControls();
-    const [isArtFocused, setIsArtFocused] = useState(false);
-    const [supportsHover, setSupportsHover] = useState(false);
-
-    useEffect(() => {
-        if (typeof window === 'undefined') return undefined;
-        const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
-        const sync = () => setSupportsHover(mediaQuery.matches);
-        sync();
-        mediaQuery.addEventListener('change', sync);
-        return () => mediaQuery.removeEventListener('change', sync);
-    }, []);
-
+    const reduceMotion = useReducedMotion() ?? false;
+    const supportsHover = useSyncExternalStore(
+        subscribeFinePointer,
+        getFinePointerSnapshot,
+        getFinePointerServerSnapshot
+    );
     const canUseHoverMotion = supportsHover && !reduceMotion;
 
-    const handleArtHoverStart = () => {
+    const intjCardRef = useRef<HTMLDivElement>(null);
+    const [isArtFocused, setIsArtFocused] = useState(false);
+    const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
+    const [parallax, setParallax] = useState({ x: 0, y: 0 });
+    const [openingIndex, setOpeningIndex] = useState(0);
+
+    const { scrollYProgress: blueprintProgress } = useScroll({
+        target: intjCardRef,
+        offset: ['start end', 'end start'],
+    });
+    const blueprintPathLength = useTransform(blueprintProgress, [0.15, 0.72], [0.1, 1]);
+
+    useMotionValueEvent(blueprintProgress, 'change', (v) => {
+        const nextIdx = v < 0.38 ? 0 : v < 0.64 ? 1 : 2;
+        if (nextIdx !== openingIndex) setOpeningIndex(nextIdx);
+    });
+
+    const handleScenePointerMove = (e: React.PointerEvent<HTMLElement>) => {
         if (!canUseHoverMotion) return;
-        setIsArtFocused(true);
-        void artControls.start({
-            rotate: 4.5,
-            x: 4,
-            y: 6,
-            scale: 1.02,
-            transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
+        const rect = e.currentTarget.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        const clamp = (val: number, max: number) => Math.max(-max, Math.min(max, val));
+
+        setEyeOffset({
+            x: clamp(nx * 2.6, 2.6),
+            y: clamp(ny * 2.2, 2.2),
+        });
+        setParallax({
+            x: clamp(nx * 5.0, 5.0),
+            y: clamp(ny * 4.0, 4.0),
         });
     };
 
-    const handleArtHoverEnd = () => {
+    const handleScenePointerLeave = () => {
         setIsArtFocused(false);
-        if (!canUseHoverMotion) return;
-        void artControls.start({
-            rotate: 0,
-            x: 0,
-            y: 0,
-            scale: 1,
-            transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-        });
+        setEyeOffset({ x: 0, y: 0 });
+        setParallax({ x: 0, y: 0 });
     };
 
     const profileLinks = [
         { key: 'home', href: `/${locale}`, label: '返回首页', icon: Home, external: false },
-        { key: 'email', href: 'mailto:leizhen2046@gmail.com', label: '邮箱', icon: Mail, external: false },
-        { key: 'github', href: 'https://github.com/moneyperfect', label: 'GitHub', icon: Code2, external: true },
-        { key: 'douyin', href: 'https://v.douyin.com/BrWWZQDifn8/', label: '抖音', icon: Video, external: true },
+        {
+            key: 'email',
+            href: 'mailto:leizhen2046@gmail.com',
+            label: '邮箱',
+            icon: Mail,
+            external: false,
+        },
+        {
+            key: 'github',
+            href: 'https://github.com/moneyperfect',
+            label: 'GitHub',
+            icon: Code2,
+            external: true,
+        },
+        {
+            key: 'douyin',
+            href: 'https://v.douyin.com/BrWWZQDifn8/',
+            label: '抖音',
+            icon: Video,
+            external: true,
+        },
     ];
 
     return (
         <section className="space-y-8">
-            {/* INTJ Manuscript + Parallax Polaroid Portrait */}
-            <div className="about-personality-grid">
+            {/* Chapter 04: INTJ Architect Blueprint + Shadow-Box Polaroid Portrait */}
+            <div id="about-architect" className="about-personality-grid">
                 <ParallaxLayer offset={12}>
                     <TiltExhibitCard maxTilt={2.6} className="h-full">
-                        <article className="about-personality-card h-full">
+                        <article
+                            ref={intjCardRef}
+                            onPointerMove={handleScenePointerMove}
+                            onPointerLeave={handleScenePointerLeave}
+                            data-loupe-tag="ARCHITECT"
+                            data-loupe-title="眼神与棋局"
+                            data-loupe-note="他的视线会悄悄跟着你的鼠标移动；习惯先看三步之后的终局，再决定当下落哪颗子。"
+                            className="about-personality-card h-full"
+                        >
                             <span className="about-eyebrow">{content.personality.label}</span>
                             <div className="about-personality-card__content">
                                 <div>
@@ -94,26 +158,56 @@ export default function AboutLifeModules({ locale, content }: AboutLifeModulesPr
                                     className={`about-personality-card__artScene ${
                                         isArtFocused ? 'is-calibrated' : ''
                                     }`}
-                                    onMouseEnter={handleArtHoverStart}
-                                    onMouseLeave={handleArtHoverEnd}
+                                    onMouseEnter={() => canUseHoverMotion && setIsArtFocused(true)}
+                                    onMouseLeave={() => setIsArtFocused(false)}
                                 >
                                     <div className="about-personality-card__grid" aria-hidden="true" />
+
+                                    {/* Scroll-scrubbed tactical chessboard blueprint overlay */}
+                                    <svg
+                                        viewBox="0 0 260 260"
+                                        className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+                                        aria-hidden="true"
+                                    >
+                                        <motion.path
+                                            d="M 118 206 Q 152 178 190 194 T 236 184"
+                                            fill="none"
+                                            stroke="#a12e22"
+                                            strokeWidth="1.25"
+                                            strokeDasharray="3.5 4"
+                                            style={
+                                                reduceMotion
+                                                    ? undefined
+                                                    : { pathLength: blueprintPathLength }
+                                            }
+                                        />
+                                        <motion.path
+                                            d="M 142 222 C 166 205, 192 214, 212 198"
+                                            fill="none"
+                                            stroke="#b89a68"
+                                            strokeWidth="1.1"
+                                            strokeDasharray="2.5 3.5"
+                                            style={
+                                                reduceMotion
+                                                    ? undefined
+                                                    : { pathLength: blueprintPathLength }
+                                            }
+                                        />
+                                    </svg>
+
                                     <div className="about-personality-card__signal" aria-hidden="true">
                                         <span>INTJ</span>
-                                        <span>STRATEGY</span>
+                                        <span>{CHESS_OPENINGS[openingIndex]}</span>
                                     </div>
-                                    <motion.div
-                                        className="about-personality-card__artInner"
-                                        initial={{ rotate: 0, x: 0, y: 0, scale: 1 }}
-                                        animate={artControls}
-                                        style={
-                                            canUseHoverMotion
-                                                ? { transformOrigin: '72% 86%' }
-                                                : undefined
-                                        }
-                                    >
-                                        <IntjArchitectIllustration className="about-personality-card__illustration" />
-                                    </motion.div>
+
+                                    <div className="about-personality-card__artInner">
+                                        <IntjArchitectIllustration
+                                            className="about-personality-card__illustration"
+                                            eyeOffset={eyeOffset}
+                                            parallax={parallax}
+                                            piecesLifted={isArtFocused}
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         </article>
@@ -121,46 +215,51 @@ export default function AboutLifeModules({ locale, content }: AboutLifeModulesPr
                 </ParallaxLayer>
 
                 <ParallaxLayer offset={-16} rotateFrom={2.4} rotateTo={-0.6}>
-                    <div className="exhibit-card about-polaroid-stage h-full">
-                        <motion.figure
-                            whileHover={reduceMotion ? undefined : { rotate: -1.2, y: -3 }}
-                            transition={{ type: 'spring', stiffness: 210, damping: 15 }}
-                            style={{ transformOrigin: '86% 6%' }}
-                            className="about-polaroid-frame"
-                        >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                                src="/assets/contact/red-thread-clip-v1.webp"
-                                alt=""
-                                aria-hidden="true"
-                                width={64}
-                                height={96}
-                                className="about-polaroid-clip"
-                            />
-                            <div className="about-polaroid-photo">
+                    <div
+                        data-loupe-tag="POLAROID"
+                        data-loupe-title="可以拽着晃一晃"
+                        data-loupe-note="这张相片是用右上角黄铜回形针别住的，按住左右轻拉，它会像真的挂画一样摆动。"
+                        className="exhibit-card about-polaroid-stage h-full"
+                    >
+                        <PendulumPinCard restRotate={-1.2} pivotOrigin="86% 6%">
+                            <figure className="about-polaroid-frame">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
-                                    src={content.personality.photoSrc}
-                                    alt={content.personality.photoAlt}
-                                    loading="eager"
-                                    decoding="async"
+                                    src="/assets/contact/red-thread-clip-v1.webp"
+                                    alt=""
+                                    aria-hidden="true"
+                                    width={64}
+                                    height={96}
+                                    className="about-polaroid-clip"
                                 />
-                            </div>
-                            <figcaption className="about-polaroid-caption">
-                                <span>{content.personality.photoLabel}</span>
-                                <span>2026</span>
-                            </figcaption>
-                        </motion.figure>
+                                <ShadowBoxFrame depth={10} className="about-polaroid-photo">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                        src={content.personality.photoSrc}
+                                        alt={content.personality.photoAlt}
+                                        loading="eager"
+                                        decoding="async"
+                                        className="h-full w-full object-cover"
+                                    />
+                                </ShadowBoxFrame>
+                                <figcaption className="about-polaroid-caption">
+                                    <span>{content.personality.photoLabel}</span>
+                                    <span>2026</span>
+                                </figcaption>
+                            </figure>
+                        </PendulumPinCard>
                     </div>
                 </ParallaxLayer>
             </div>
 
-            {/* Compact Works Strip */}
-            <div className="space-y-4">
+            {/* Chapter 05: Compact Works Strip + Closing Note */}
+            <div id="about-works" className="space-y-4">
                 <div className="flex items-end justify-between gap-4">
                     <div>
                         <span className="about-eyebrow">SELECTED WORKS</span>
-                        <h3 className="about-section-heading">{content.worksTitle}</h3>
+                        <KineticText as="h3" className="about-section-heading">
+                            {content.worksTitle}
+                        </KineticText>
                     </div>
                     <Link href={`/${locale}/projects`} className="text-link-craft text-sm">
                         <span>看看全部项目</span>

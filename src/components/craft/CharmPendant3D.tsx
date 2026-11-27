@@ -288,6 +288,11 @@ export function CharmPendant3D({
                 let yawVel = 0;
                 let pitch = meta.restPitch;
                 let pitchVel = 0;
+                // 4) Dynamic key-light coordinates smoothly steered by pointer
+                let targetLightX = 0;
+                let targetLightY = 0;
+                let lightMouseX = 0;
+                let lightMouseY = 0;
 
                 const LAMP_PULL_THRESHOLD = -0.68;
                 let isDragging = false;
@@ -353,6 +358,11 @@ export function CharmPendant3D({
 
                 const renderOnce = () => {
                     if (!renderer || disposed) return;
+                    key.position.set(
+                        -4.5 + lightMouseX * 6.5,
+                        8.5 - lightMouseY * 3.5,
+                        8.0,
+                    );
                     const tipX = anchorX + Math.sin(swing) * currentDrop + pullX;
                     const tipY = topY - Math.cos(swing) * currentDrop + pullY;
                     updateRibbonGeometry(tipX, tipY);
@@ -422,6 +432,8 @@ export function CharmPendant3D({
                     pullY = THREE.MathUtils.clamp(pullY + pullVelY * dt, -1.35, 0.85);
                     yaw += yawVel * dt;
                     pitch = THREE.MathUtils.clamp(pitch + pitchVel * dt, -0.45, 0.78);
+                    lightMouseX += (targetLightX - lightMouseX) * 0.14;
+                    lightMouseY += (targetLightY - lightMouseY) * 0.14;
 
                     renderOnce();
 
@@ -429,6 +441,8 @@ export function CharmPendant3D({
                     const yawDist = Math.abs(
                         ((((meta.restYaw - yaw) % TWO_PI) + Math.PI * 3) % TWO_PI) - Math.PI,
                     );
+                    const lightDist =
+                        Math.abs(targetLightX - lightMouseX) + Math.abs(targetLightY - lightMouseY);
                     const energy =
                         Math.abs(effectiveDrop - currentDrop) +
                         Math.abs(swing) +
@@ -440,7 +454,8 @@ export function CharmPendant3D({
                         yawDist +
                         Math.abs(yawVel) +
                         Math.abs(pitch - meta.restPitch) +
-                        Math.abs(pitchVel);
+                        Math.abs(pitchVel) +
+                        lightDist;
 
                     if (isDragging || (!reducedMotion && energy > 0.003)) {
                         rafId = requestAnimationFrame(tick);
@@ -456,6 +471,8 @@ export function CharmPendant3D({
                         yawVel = 0;
                         pitch = meta.restPitch;
                         pitchVel = 0;
+                        lightMouseX = targetLightX;
+                        lightMouseY = targetLightY;
                         renderOnce();
                         running = false;
                     }
@@ -495,6 +512,7 @@ export function CharmPendant3D({
                         lastTapTime = 0;
                         yawVel = 14.5;
                         swingVel += 0.55;
+                        window.dispatchEvent(new CustomEvent('nas:brass-chime'));
                         wake();
                         return;
                     }
@@ -519,6 +537,27 @@ export function CharmPendant3D({
                     const dy = e.clientY - lastPointerY;
                     lastPointerX = e.clientX;
                     lastPointerY = e.clientY;
+
+                    if (e.pointerType !== 'touch' && window.innerWidth > 0 && window.innerHeight > 0) {
+                        targetLightX = THREE.MathUtils.clamp(
+                            (e.clientX / window.innerWidth) * 2 - 1,
+                            -1,
+                            1,
+                        );
+                        targetLightY = THREE.MathUtils.clamp(
+                            (e.clientY / window.innerHeight) * 2 - 1,
+                            -1,
+                            1,
+                        );
+                        if (
+                            isVisible &&
+                            !running &&
+                            (Math.abs(targetLightX - lightMouseX) > 0.02 ||
+                                Math.abs(targetLightY - lightMouseY) > 0.02)
+                        ) {
+                            wake();
+                        }
+                    }
 
                     if (isDragging) {
                         const world = worldFromClient(e.clientX, e.clientY);

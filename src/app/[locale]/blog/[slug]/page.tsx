@@ -103,8 +103,18 @@ export default async function BlogDetailPage({ params }: Props) {
         { name: post.frontmatter.title, url: pageUrl },
     ]);
 
+    const nextPeelPost = relatedPosts[0];
+    const nextPeelHref = nextPeelPost ? `/${locale}/blog/${nextPeelPost.slug}` : `/${locale}/blog`;
+    const nextPeelTitle = nextPeelPost ? nextPeelPost.frontmatter.title : '全部文章目录 · Blog';
+    const nextPeelLabel = nextPeelPost ? '翻至下一篇' : '翻回目录';
+
     return (
-        <div className="page-shell article-reading relative">
+        <div
+            className="page-shell article-reading relative"
+            data-page-peel-href={nextPeelHref}
+            data-page-peel-title={nextPeelTitle}
+            data-page-peel-label={nextPeelLabel}
+        >
             <RedThreadBookmark />
 
             <div className="page-container page-width-content">
@@ -130,7 +140,12 @@ export default async function BlogDetailPage({ params }: Props) {
                     </Link>
                 </nav>
 
-                <header className="page-header pb-4">
+                <header
+                    className="page-header pb-4"
+                    data-loupe-tag="COLOPHON"
+                    data-loupe-title="关于这篇文字"
+                    data-loupe-note={`全文约 ${readingMinutes} 分钟读完。看到喜欢的段落，别忘了点一下右上角折一页书角，或拖动右下角掀开翻至下一篇。`}
+                >
                     <PaperImprint className="hidden sm:block absolute -top-2 right-0 w-[160px] aspect-[6/5] opacity-40 -z-10" />
 
                     <div className="flex flex-wrap items-center gap-2 mb-4">

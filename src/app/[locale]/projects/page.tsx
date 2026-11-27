@@ -6,6 +6,7 @@ import {
     PaperImprint,
     ParallaxLayer,
     PluckableRedThread,
+    ShadowBoxFrame,
     TiltExhibitCard,
 } from '@/components/craft';
 import { Reveal } from '@/components/ui';
@@ -110,13 +111,17 @@ export default async function ProjectsPage({ params }: Props) {
                                                     project.detailPage ||
                                                     `/${locale}/projects/${project.slug}`
                                                 }
+                                                data-loupe-tag="BUILD LOG"
+                                                data-loupe-title={project.name}
+                                                data-loupe-note={`技术栈：${project.techStack.slice(0, 4).join(' · ') || 'Web Craft'} — 点开看完整展品与搭建记录。`}
                                                 className={`group flex flex-col h-full ${
                                                     isFeatured ? 'lg:grid lg:grid-cols-[1.25fr_1fr]' : ''
                                                 }`}
                                             >
                                                 <div className="p-3.5 pb-0 lg:p-4 lg:pb-4">
-                                                    <div
-                                                        className={`relative overflow-hidden rounded-[6px] border border-[#b89a68]/35 bg-[#efe7d7] ${
+                                                    <ShadowBoxFrame
+                                                        depth={14}
+                                                        className={`rounded-[6px] border border-[#b89a68]/35 bg-[#efe7d7] ${
                                                             isFeatured
                                                                 ? 'aspect-video lg:h-full lg:aspect-auto lg:min-h-[280px] lg:max-h-[340px]'
                                                                 : 'aspect-video'
@@ -145,11 +150,11 @@ export default async function ProjectsPage({ params }: Props) {
                                                             </div>
                                                         )}
 
-                                                        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#faf5e9]/92 border border-[#b89a68]/45 px-2.5 py-1 text-[10px] font-serif tracking-[0.14em] text-[#20170f] backdrop-blur-sm">
+                                                        <span className="absolute top-3 left-3 z-[2] inline-flex items-center gap-1.5 rounded-full bg-[#faf5e9]/92 border border-[#b89a68]/45 px-2.5 py-1 text-[10px] font-serif tracking-[0.14em] text-[#20170f] backdrop-blur-sm">
                                                             <span className="h-1.5 w-1.5 rounded-full bg-[#a12e22]" />
                                                             EXHIBIT {exhibitNum}
                                                         </span>
-                                                    </div>
+                                                    </ShadowBoxFrame>
                                                 </div>
 
                                                 <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">

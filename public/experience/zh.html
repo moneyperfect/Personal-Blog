@@ -9,14 +9,14 @@
     <title>Nas — 个人网站</title>
     <link rel="preload" as="image" href="/assets/runtime/images/desktop.61a7f809fd0ff620.webp" media="(min-width: 701px), (orientation: landscape)" fetchpriority="high" />
     <link rel="preload" as="image" href="/assets/runtime/images/rope.de9bea08c5d82db7.webp" crossorigin="anonymous" fetchpriority="low" />
-    <script type="module" crossorigin src="/assets/index-PCOMH3VQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-C7GKhZpm.css">
+    <script type="module" crossorigin src="/assets/index-BeBOWE4x.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BY_QJcCr.css">
       <link rel="canonical" href="https://nasbuild.dev/zh" />
     <script async src="/api/home-analytics"></script>
   </head>
   <body>
     <a class="skip-link" href="/zh/blog">阅读文章</a>
-    <main>
+    <main class="gallery-paper">
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div id="scene-host" class="scene-host is-loading" aria-label="红色织带上的九款三维挂件，可用鼠标或手指轻拨、拖动。">
           <picture class="scene-poster">
@@ -76,7 +76,94 @@
           <p class="contact-feedback" role="status" aria-live="polite" aria-atomic="true">点击复制微信号，在微信中添加朋友。</p>
         </aside>
 
+        <a class="scroll-cue" href="#balance" aria-label="向下查看第二屏考尔德动态雕塑">
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+          <span>向下滑动</span>
+        </a>
+
         <p id="scene-status" class="sr-only" role="status" aria-live="polite">正在加载三维挂件。</p>
+      </section>
+
+      <section class="calder-section" id="balance" aria-labelledby="calder-title">
+        <div class="calder-blueprint" aria-hidden="true">
+          <svg viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="640" cy="390" r="290" stroke="#b89a68" stroke-opacity="0.22" stroke-dasharray="4 7" />
+            <circle cx="640" cy="390" r="195" stroke="#b89a68" stroke-opacity="0.18" />
+            <path d="M 330 390 A 310 310 0 0 1 950 390" stroke="#a12e22" stroke-opacity="0.18" stroke-dasharray="2 8" />
+            <line x1="640" y1="60" x2="640" y2="740" stroke="#b89a68" stroke-opacity="0.14" stroke-dasharray="3 6" />
+            <line x1="250" y1="390" x2="1030" y2="390" stroke="#b89a68" stroke-opacity="0.12" />
+            <text x="962" y="384" fill="#8b7b69" fill-opacity="0.52" font-family="Times New Roman, serif" font-size="11" letter-spacing="2">0°</text>
+            <text x="648" y="92" fill="#8b7b69" fill-opacity="0.48" font-family="Times New Roman, serif" font-size="11" letter-spacing="2">AXIS · EQUILIBRIUM</text>
+          </svg>
+        </div>
+        <div id="calder-host" class="calder-host"></div>
+
+        <header class="calder-caption">
+          <p class="calder-kicker">02 · KINETIC BALANCE</p>
+          <h2 id="calder-title" class="calder-title">在晃动里，寻找稳态。</h2>
+          <p class="calder-hint">划过或轻拖画面，像微风拂过悬臂。</p>
+        </header>
+
+        <div class="calder-footer-bar">
+          <a class="calder-next-link" href="#archive">↓ 红丝浑仪</a>
+          <a class="calder-top-link" href="#home">↑ 回到红绳</a>
+        </div>
+      </section>
+
+      <section class="orrery-section" id="archive" aria-labelledby="orrery-title">
+        <div class="orrery-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="645" cy="400" r="300" stroke="#b89a68" stroke-opacity="0.2" stroke-dasharray="3 8" />
+            <circle cx="645" cy="400" r="210" stroke="#a12e22" stroke-opacity="0.14" stroke-dasharray="2 10" />
+            <ellipse cx="645" cy="400" rx="340" ry="125" transform="rotate(-14 645 400)" stroke="#b89a68" stroke-opacity="0.16" />
+            <line x1="645" y1="60" x2="645" y2="740" stroke="#b89a68" stroke-opacity="0.14" stroke-dasharray="3 6" />
+            <line x1="210" y1="400" x2="1080" y2="400" stroke="#b89a68" stroke-opacity="0.12" />
+            <text x="653" y="88" fill="#8b7b69" fill-opacity="0.48" font-family="Times New Roman, serif" font-size="11" letter-spacing="2">MERIDIAN · AXIS III</text>
+          </svg>
+        </div>
+
+        <div id="orrery-host" class="orrery-host"></div>
+
+        <header class="orrery-caption">
+          <p class="orrery-kicker">03 · THE CRIMSON ORRERY</p>
+          <h2 id="orrery-title" class="orrery-title">千机收束，万象归心。</h2>
+          <p class="orrery-hint">拨动浑仪三环与悬垂黄铜锤，或轻点悬置信物。</p>
+        </header>
+
+        <nav class="orrery-portals" aria-label="站内核心入口">
+          <a class="orrery-placard orrery-placard--blog" href="/zh/blog" data-portal-id="blog">
+            <span class="placard-index">01 · WRITINGS</span>
+            <strong class="placard-title">文章与札记 →</strong>
+            <span id="orrery-blog-whisper" class="placard-whisper">构建、方法与思维记录</span>
+          </a>
+          <a class="orrery-placard orrery-placard--projects" href="/zh/projects" data-portal-id="projects">
+            <span class="placard-index">02 · EXPERIMENTS</span>
+            <strong class="placard-title">作品与实验场 →</strong>
+            <span id="orrery-proj-whisper" class="placard-whisper">亲手造的工具与交互标本</span>
+          </a>
+          <a class="orrery-placard orrery-placard--about" href="/zh/about" data-portal-id="about">
+            <span class="placard-index">03 · COLOPHON</span>
+            <strong class="placard-title">关于 Nas →</strong>
+            <span class="placard-whisper">原则、常用工具与来历</span>
+          </a>
+        </nav>
+
+        <footer class="orrery-colophon">
+          <div class="epilogue-brand">
+            <div class="orrery-brand-row">
+              <a href="#home" class="wordmark">nasbuild.dev</a>
+              <a class="orrery-top-link" href="#home">↑ 回到红绳</a>
+            </div>
+            <p class="epilogue-legal">Crafted in Cotton Paper, Forged Brass &amp; Crimson Thread.</p>
+          </div>
+          <div class="epilogue-seal-group">
+            <p id="epilogue-seal-note" class="epilogue-seal-note">行至卷尾，可落一枚朱砂收卷印。</p>
+            <button id="epilogue-seal-btn" class="epilogue-seal-btn" type="button" aria-pressed="false" aria-label="落下朱砂收卷印">
+              <span class="seal-char">印</span>
+              <span class="seal-sub">SEAL</span>
+            </button>
+          </div>
+        </footer>
       </section>
 
       </main>

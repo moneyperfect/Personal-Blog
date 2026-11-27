@@ -184,6 +184,7 @@
 }
 
 .about-card-espresso {
+  position: relative;
   min-height: 205px;
   padding: 28px 30px;
   border-radius: 9px;
@@ -194,6 +195,21 @@
   flex-direction: column;
   justify-content: center;
   box-shadow: 0 18px 36px -24px rgba(32, 23, 15, 0.55);
+}
+
+.about-card-espresso-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--beam-opacity, 0);
+  background: radial-gradient(
+    240px circle at var(--card-mx, 50%) var(--card-my, 50%),
+    rgba(230, 191, 115, 0.16),
+    rgba(184, 154, 104, 0.04) 42%,
+    transparent 70%
+  );
+  transition: opacity 280ms ease;
 }
 
 .about-card-espresso__title {
@@ -277,6 +293,8 @@
 }
 
 .about-letterpress-tile {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -288,7 +306,22 @@
   background: rgba(252, 248, 239, 0.72);
   color: #4a3d30;
   cursor: pointer;
-  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease, box-shadow 220ms ease;
+  transition: border-color 200ms ease, background-color 200ms ease, transform 180ms ease, box-shadow 220ms ease;
+}
+
+.about-letterpress-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--tile-light-opacity, 0);
+  background: radial-gradient(
+    115px circle at var(--tile-mx, 50%) var(--tile-my, 50%),
+    rgba(184, 154, 104, 0.25),
+    transparent 68%
+  );
+  transition: opacity 200ms ease;
 }
 
 .about-letterpress-tile:hover,
@@ -733,6 +766,25 @@
 
 [data-reading-theme="night"] .about-career-entry__bead {
   box-shadow: 0 0 0 4px rgba(31, 25, 20, 0.95);
+}
+
+.about-career-entry__bead.is-highlighted {
+  background: #a12e22;
+  transform: scale(1.22);
+  box-shadow: 0 0 0 4px rgba(161, 46, 34, 0.16);
+}
+
+[data-reading-theme="night"] .about-career-entry__bead.is-highlighted {
+  background: #d14b3c;
+  box-shadow: 0 0 0 4px rgba(209, 75, 60, 0.24);
+}
+
+.about-career-entry.is-highlighted .about-career-entry__title {
+  color: #a12e22;
+}
+
+[data-reading-theme="night"] .about-career-entry.is-highlighted .about-career-entry__title {
+  color: #f3c4b9;
 }
 
 [data-reading-theme="night"] .about-career-progress__bead {

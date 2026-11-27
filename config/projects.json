@@ -1,26 +1,5 @@
 [
   {
-    "slug": "homework",
-    "name": {
-      "zh": "Python 作业",
-      "ja": "Python 宿題"
-    },
-    "description": {
-      "zh": "数据结构课程实验作业：带头结点的单链表、链式基数排序法。",
-      "ja": "データ構造コースの実験宿題：先頭ノード付き単方向連結リスト、基数ソート。"
-    },
-    "techStack": [
-      "Python"
-    ],
-    "detailPage": "/projects/homework.html",
-    "content": {
-      "zh": "数据结构课程的两次实验作业，包含带头结点的单链表代码设计和链式基数排序法的实现。",
-      "ja": "データ構造コースの2回の実験宿題。"
-    },
-    "link": "/projects/homework.html",
-    "image": ""
-  },
-  {
     "slug": "vibeimg",
     "name": {
       "zh": "VibeImg",

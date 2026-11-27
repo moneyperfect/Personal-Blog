@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useStudyStudio } from './StudyStudioProvider';
 
 interface CrimsonSealStampProps {
     slug: string;
@@ -15,6 +16,7 @@ const SEAL_EVENT = 'nas:seal-store';
  */
 export function CrimsonSealStamp({ slug }: CrimsonSealStampProps) {
     const reduceMotion = useReducedMotion();
+    const { playSound } = useStudyStudio();
     const storageKey = `nas-seal-${slug}`;
     const [justStamped, setJustStamped] = useState(false);
 
@@ -41,6 +43,7 @@ export function CrimsonSealStamp({ slug }: CrimsonSealStampProps) {
     const handleStamp = () => {
         if (stamped) return;
         const today = new Date().toLocaleDateString('zh-CN');
+        playSound('stamp', 1);
         setJustStamped(true);
         try {
             window.localStorage.setItem(storageKey, today);

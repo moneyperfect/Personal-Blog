@@ -1,7 +1,13 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { ReadingThemeProvider } from '@/components/craft';
+import {
+    PageCornerCraft,
+    ReadingThemeProvider,
+    SmoothScrollProvider,
+    StudyStudioProvider,
+    WaxSealLetterModal,
+} from '@/components/craft';
 import { routing, Locale } from '@/i18n/routing';
 import { Header, Footer } from '@/components/layout';
 
@@ -29,11 +35,17 @@ export default async function LocaleLayout({ children, params }: Props) {
             <div className="min-h-screen flex flex-col">
                 <NextIntlClientProvider messages={messages}>
                     <ReadingThemeProvider>
-                        <Header />
-                        <main id="main-content" tabIndex={-1} className="flex-1">
-                            {children}
-                        </main>
-                        <Footer />
+                        <StudyStudioProvider>
+                            <SmoothScrollProvider>
+                                <Header />
+                                <main id="main-content" tabIndex={-1} className="relative z-[2] flex-1">
+                                    {children}
+                                </main>
+                                <Footer />
+                                <WaxSealLetterModal />
+                                <PageCornerCraft />
+                            </SmoothScrollProvider>
+                        </StudyStudioProvider>
                     </ReadingThemeProvider>
                 </NextIntlClientProvider>
             </div>

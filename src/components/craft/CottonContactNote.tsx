@@ -1,8 +1,8 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
+import { PendulumPinCard } from './PendulumPinCard';
 
 interface CottonContactNoteProps {
     eyebrow?: string;
@@ -25,7 +25,6 @@ export function CottonContactNote({
     wechatId = 'Different709world',
     className = '',
 }: CottonContactNoteProps) {
-    const reduceMotion = useReducedMotion();
     const [copied, setCopied] = useState(false);
     const [feedback, setFeedback] = useState('点击复制微信号，在微信中添加朋友。');
 
@@ -59,62 +58,60 @@ export function CottonContactNote({
     };
 
     return (
-        <motion.aside
-            aria-label="微信联系便签"
-            initial={reduceMotion ? false : { rotate: -2.2 }}
-            whileHover={reduceMotion ? undefined : { rotate: -0.4, y: -2 }}
-            whileTap={reduceMotion ? undefined : { rotate: -2.8 }}
-            transition={{ type: 'spring', stiffness: 210, damping: 16 }}
-            style={{ transformOrigin: '88% 8%' }}
-            className={`cotton-note relative w-full max-w-[410px] ${className}`}
+        <PendulumPinCard
+            restRotate={-2.2}
+            pivotOrigin="88% 8%"
+            className={`w-full max-w-[410px] ${className}`}
         >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-                src="/assets/contact/red-thread-clip-v1.webp"
-                alt=""
-                aria-hidden="true"
-                width={72}
-                height={108}
-                className="cotton-note-clip"
-            />
-            <p className="cotton-note-eyebrow">{eyebrow}</p>
-            <h3 className="cotton-note-title">
-                {headlinePrefix}
-                <span className="cotton-note-hello">{headlineAccent}</span>
-            </h3>
-            <p className="cotton-note-intro">{intro}</p>
+            <aside aria-label="微信联系便签" className="cotton-note relative w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src="/assets/contact/red-thread-clip-v1.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width={72}
+                    height={108}
+                    className="cotton-note-clip"
+                />
+                <p className="cotton-note-eyebrow">{eyebrow}</p>
+                <h3 className="cotton-note-title">
+                    {headlinePrefix}
+                    <span className="cotton-note-hello">{headlineAccent}</span>
+                </h3>
+                <p className="cotton-note-intro">{intro}</p>
 
-            <div className="flex flex-wrap items-center gap-3.5">
-                <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="cotton-note-primary"
-                >
-                    <span>{copied ? '已复制' : '加我微信'}</span>
-                    <span aria-hidden="true">{copied ? '✓' : '→'}</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-3.5">
+                    <button
+                        type="button"
+                        onClick={handleCopy}
+                        className="cotton-note-primary"
+                    >
+                        <span>{copied ? '已复制' : '加我微信'}</span>
+                        <span aria-hidden="true">{copied ? '✓' : '→'}</span>
+                    </button>
 
-                <button
-                    type="button"
-                    onClick={handleCopy}
-                    aria-label={`复制微信号 ${wechatId}`}
-                    className="cotton-note-id"
-                >
-                    <span className="cotton-note-id-label">微信号</span>
-                    <span className="cotton-note-id-value" dir="ltr">
-                        {wechatId}
-                    </span>
-                    {copied ? (
-                        <Check className="h-4 w-4 text-[#962e23]" />
-                    ) : (
-                        <Copy className="h-4 w-4 opacity-75" />
-                    )}
-                </button>
-            </div>
+                    <button
+                        type="button"
+                        onClick={handleCopy}
+                        aria-label={`复制微信号 ${wechatId}`}
+                        className="cotton-note-id"
+                    >
+                        <span className="cotton-note-id-label">微信号</span>
+                        <span className="cotton-note-id-value" dir="ltr">
+                            {wechatId}
+                        </span>
+                        {copied ? (
+                            <Check className="h-4 w-4 text-[#962e23]" />
+                        ) : (
+                            <Copy className="h-4 w-4 opacity-75" />
+                        )}
+                    </button>
+                </div>
 
-            <p className="cotton-note-feedback" role="status" aria-live="polite">
-                {feedback}
-            </p>
-        </motion.aside>
+                <p className="cotton-note-feedback" role="status" aria-live="polite">
+                    {feedback}
+                </p>
+            </aside>
+        </PendulumPinCard>
     );
 }

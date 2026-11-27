@@ -1,11 +1,11 @@
 'use client';
 
 import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
-import { LampDesk, Sun } from 'lucide-react';
+import { LampDesk, Sun, Volume2, VolumeX } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useReadingTheme } from '@/components/craft';
+import { useReadingTheme, useStudyStudio } from '@/components/craft';
 
 const navItems = [
     { key: 'blog', href: '/blog' },
@@ -19,6 +19,7 @@ export function Header() {
     const pathname = usePathname();
     const reduceMotion = useReducedMotion();
     const { theme, toggleTheme } = useReadingTheme();
+    const { soundEnabled, toggleSound } = useStudyStudio();
 
     return (
         <header className="editorial-header">
@@ -26,7 +27,7 @@ export function Header() {
                 跳至正文
             </a>
             <div className="page-container page-width editorial-header-inner">
-                <div className="flex items-center gap-6 sm:gap-[clamp(24px,3.65vw,56px)] min-w-0">
+                <div className="flex items-center gap-5 sm:gap-[clamp(24px,3.65vw,56px)] min-w-0">
                     <a
                         href={`/${locale}`}
                         className="editorial-wordmark"
@@ -89,24 +90,41 @@ export function Header() {
                     </LayoutGroup>
                 </div>
 
-                {/* Quiet brass lamp toggle (also triggered by pulling the 3D hanging charm straight down) */}
-                <button
-                    type="button"
-                    onClick={() => toggleTheme('button')}
-                    title={
-                        theme === 'night'
-                            ? '切回日光棉纸（下拉 3D 挂件也可切换）'
-                            : '点亮夜灯书房（下拉 3D 挂件也可切换）'
-                    }
-                    aria-label={theme === 'night' ? '切回日光棉纸' : '切换夜灯书房模式'}
-                    className="header-lamp-btn"
-                >
-                    {theme === 'night' ? (
-                        <Sun className="h-4 w-4" />
-                    ) : (
-                        <LampDesk className="h-4 w-4" />
-                    )}
-                </button>
+                {/* Quiet antique-brass study controls: subtle tactile sound + night lamp */}
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button
+                        type="button"
+                        onClick={toggleSound}
+                        aria-pressed={soundEnabled}
+                        title={soundEnabled ? '关闭书房拟物音效' : '开启书房极轻拟物音效'}
+                        aria-label={soundEnabled ? '静音书房拟物音效' : '开启书房拟物音效'}
+                        className={`header-lamp-btn ${soundEnabled ? 'is-instrument-active' : ''}`}
+                    >
+                        {soundEnabled ? (
+                            <Volume2 className="h-4 w-4" />
+                        ) : (
+                            <VolumeX className="h-4 w-4 opacity-70" />
+                        )}
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => toggleTheme('button')}
+                        title={
+                            theme === 'night'
+                                ? '切回日光棉纸（下拉 3D 挂件也可切换）'
+                                : '点亮夜灯书房（下拉 3D 挂件也可切换）'
+                        }
+                        aria-label={theme === 'night' ? '切回日光棉纸' : '切换夜灯书房模式'}
+                        className="header-lamp-btn"
+                    >
+                        {theme === 'night' ? (
+                            <Sun className="h-4 w-4" />
+                        ) : (
+                            <LampDesk className="h-4 w-4" />
+                        )}
+                    </button>
+                </div>
             </div>
         </header>
     );

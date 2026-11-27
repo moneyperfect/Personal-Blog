@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { CottonContactNote } from '@/components/craft';
+import { CottonContactNote, DeskDrawer, WaxSealLetterButton } from '@/components/craft';
 
 export async function Footer() {
     const [t, locale] = await Promise.all([getTranslations('footer'), getLocale()]);
@@ -62,15 +62,21 @@ export async function Footer() {
                             </Link>
                         </nav>
 
-                        <p className="text-xs tracking-[0.06em] text-[#8b7b69]">
-                            © {currentYear} Nas · Crafted on warm cotton paper
-                        </p>
+                        <div className="flex flex-wrap items-center gap-4">
+                            <WaxSealLetterButton />
+                            <p className="text-xs tracking-[0.06em] text-[#8b7b69]">
+                                © {currentYear} Nas · Crafted on warm cotton paper
+                            </p>
+                        </div>
                     </div>
 
                     <div className="pt-6 lg:pt-2 flex justify-start lg:justify-end">
                         <CottonContactNote />
                     </div>
                 </div>
+
+                {/* Pull-out Walnut & Baize Study Desk Drawer */}
+                <DeskDrawer />
             </div>
         </footer>
     );
